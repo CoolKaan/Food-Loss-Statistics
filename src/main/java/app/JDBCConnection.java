@@ -31,8 +31,9 @@ public class JDBCConnection {
 
     /**
      * Get all of the Countries in the database.
+     * 
      * @return
-     *    Returns an ArrayList of Country objects
+     *         Returns an ArrayList of Country objects
      */
     public ArrayList<Country> getAllCountries() {
         // Create the ArrayList of Country objects to return
@@ -51,15 +52,15 @@ public class JDBCConnection {
 
             // The Query
             String query = "SELECT * FROM Country";
-            
+
             // Get Result
             ResultSet results = statement.executeQuery(query);
 
             // Process all of the results
             while (results.next()) {
                 // Lookup the columns we need
-                String m49Code     = results.getString("m49code");
-                String name  = results.getString("countryName");
+                String m49Code = results.getString("m49code");
+                String name = results.getString("countryName");
 
                 // Create a Country Object
                 Country country = new Country(m49Code, name);
@@ -89,5 +90,117 @@ public class JDBCConnection {
         return countries;
     }
 
+    class PersonaRow {
+        public int Id;
+        public String Name;
+        public String ImageLink;
+        public String Description;
+        public String Attributes;
+        public String Goals;
+        public String Needs;
+        public String Skills;
+        public String Experience;
+    }
+
     // TODO: Add your required methods here
+    public ArrayList<PersonaRow> getPersonas() {
+
+        ArrayList<PersonaRow> personaList = new ArrayList<PersonaRow>();
+
+        Connection connection = null;
+
+        try {
+            // Connect to JDBC data base
+            connection = DriverManager.getConnection(DATABASE);
+
+            // Prepare a new SQL Query & Set a timeout
+            Statement statement = connection.createStatement();
+            statement.setQueryTimeout(30);
+
+            String query = "SELECT Id, Name, ImageLink, Description, Attributes, Goals, Needs, Skills, Experience FROM Personas";
+
+            ResultSet results = statement.executeQuery(query);
+            while (results.next()) {
+                PersonaRow newPersona = new PersonaRow();
+                newPersona.Id = results.getInt(1);
+                newPersona.Name = results.getString(2);
+                newPersona.ImageLink = results.getString(3);
+                newPersona.Description = results.getString(4);
+                newPersona.Attributes = results.getString(5);
+                newPersona.Goals = results.getString(6);
+                newPersona.Needs = results.getString(7);
+                newPersona.Skills = results.getString(8);
+                newPersona.Experience = results.getString(9);
+
+                personaList.add(newPersona);
+            }
+            
+            statement.close();
+
+            return personaList;
+        } catch (SQLException e) {
+            // If there is an error, lets just pring the error
+            System.err.println(e.getMessage());
+            return null;
+        } finally {
+            // Safety code to cleanup
+            try {
+                if (connection != null) {
+                    connection.close();
+                }
+            } catch (SQLException e) {
+                // connection close failed.
+                System.err.println(e.getMessage());
+            }
+        }
+    }
+
+    // TODO: Add your required methods here
+    public PersonaRow getPersona(int id) {
+
+        Connection connection = null;
+
+        try {
+            // Connect to JDBC data base
+            connection = DriverManager.getConnection(DATABASE);
+
+            // Prepare a new SQL Query & Set a timeout
+            Statement statement = connection.createStatement();
+            statement.setQueryTimeout(30);
+
+            String query = "SELECT Id, Name, ImageLink, Description, Attributes, Goals, Needs, Skills, Experience FROM Personas WHERE Id = " + id;
+
+            ResultSet results = statement.executeQuery(query);
+            PersonaRow newPersona = new PersonaRow();
+            if (results.next()) {
+                newPersona.Id = results.getInt(1);
+                newPersona.Name = results.getString(2);
+                newPersona.ImageLink = results.getString(3);
+                newPersona.Description = results.getString(4);
+                newPersona.Attributes = results.getString(5);
+                newPersona.Goals = results.getString(6);
+                newPersona.Needs = results.getString(7);
+                newPersona.Skills = results.getString(8);
+                newPersona.Experience = results.getString(9);
+            }
+
+            statement.close();
+
+            return newPersona;
+        } catch (SQLException e) {
+            // If there is an error, lets just pring the error
+            System.err.println(e.getMessage());
+            return null;
+        } finally {
+            // Safety code to cleanup
+            try {
+                if (connection != null) {
+                    connection.close();
+                }
+            } catch (SQLException e) {
+                // connection close failed.
+                System.err.println(e.getMessage());
+            }
+        }
+    }
 }
