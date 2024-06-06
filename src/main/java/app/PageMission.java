@@ -3,6 +3,7 @@ package app;
 import java.util.ArrayList;
 
 import app.JDBCConnection.PersonaRow;
+import app.JDBCConnection.Student;
 import io.javalin.http.Context;
 import io.javalin.http.Handler;
 
@@ -87,14 +88,13 @@ public class PageMission implements Handler {
             
             """;
 
-            // This example uses JDBC to lookup the countries
+            // Use JDBC to lookup the personas and add each value to the html page
             JDBCConnection jdbc = new JDBCConnection();
             ArrayList<PersonaRow> personas = jdbc.getPersonas();
             if (personas == null) {
-                html += "<p>Could not load persona 1.</p>";
+                html += "<p>Could not load personas.</p>";
             } else {
                 for (PersonaRow persona : personas) {
-                    html += "<div>" + persona.Id + "</div>";
                     html += "<div>" + persona.Name + "</div>";
                     html += "<img src='" + persona.ImageLink + "'/>";
                     html += "<div>" + persona.Description + "</div>";
@@ -106,17 +106,19 @@ public class PageMission implements Handler {
                 }
             }
             
-        // Next we will ask this *class* for the Countries
-        ArrayList<Country> countries = jdbc.getAllCountries();
+            // Perform the same lookup and post but for the students table
+            ArrayList<Student> students = jdbc.getStudents();
+            if (students == null) {
+                html += "<p>Could not load Students 1.</p>";
+            } else {
+                for (Student student : students) {
+                    html += "<div>" + student.studentNumb + "</div>";
+                    html += "<div>" + student.studentName + "</div>";
+                }
+            }
 
         // Add HTML for the countries list
         html = html + "<h1>All Countries in the foodloss database (using JDBC Connection)</h1>" + "<ul>";
-
-        // Finally we can print out all of the Countries
-        for (Country country : countries) {
-            html = html + "<li>" + country.getM49Code()
-                        + " - " + country.getName() + "</li>";
-        }
 
         // Finish the List HTML
         html = html + "</ul>";
@@ -140,5 +142,4 @@ public class PageMission implements Handler {
         // Makes Javalin render the webpage
         context.html(html);
     }
-
 }

@@ -102,6 +102,12 @@ public class JDBCConnection {
         public String Experience;
     }
 
+    class Student {
+        public int studentId;
+        public String studentNumb;
+        public String studentName;
+    }
+
     // TODO: Add your required methods here
     public ArrayList<PersonaRow> getPersonas() {
 
@@ -187,6 +193,52 @@ public class JDBCConnection {
             statement.close();
 
             return newPersona;
+        } catch (SQLException e) {
+            // If there is an error, lets just pring the error
+            System.err.println(e.getMessage());
+            return null;
+        } finally {
+            // Safety code to cleanup
+            try {
+                if (connection != null) {
+                    connection.close();
+                }
+            } catch (SQLException e) {
+                // connection close failed.
+                System.err.println(e.getMessage());
+            }
+        }
+    }
+
+    public ArrayList<Student> getStudents() {
+    
+        ArrayList<Student> StudentList = new ArrayList<Student>();
+
+        Connection connection = null;
+
+        try {
+            // Connect to JDBC data base
+            connection = DriverManager.getConnection(DATABASE);
+
+            // Prepare a new SQL Query & Set a timeout
+            Statement statement = connection.createStatement();
+            statement.setQueryTimeout(30);
+
+            String query = "SELECT StudentId, StudentNumb, StudentName FROM Students";
+
+            ResultSet results = statement.executeQuery(query);
+            while (results.next()) {
+                Student newStudent = new Student();
+                newStudent.studentId = results.getInt(1);
+                newStudent.studentNumb = results.getString(2);
+                newStudent.studentName = results.getString(3);
+
+                StudentList.add(newStudent);
+            }
+            
+            statement.close();
+
+            return StudentList;
         } catch (SQLException e) {
             // If there is an error, lets just pring the error
             System.err.println(e.getMessage());
