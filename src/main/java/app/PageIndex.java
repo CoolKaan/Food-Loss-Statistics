@@ -43,16 +43,27 @@ public class PageIndex implements Handler {
         // Add the body
         html = html + "<body>";
 
+        html = html + """
+                <header>
+                <div class="logo">
+                Food loss and waste database
+                <nav>
+                <a href="#" title="Please don't contact us">Contact us</a>
+                </nav>
+                </div>
+                </header>
+                """;
+
         // Add the topnav
         // This uses a Java v15+ Text Block
         html = html + """
             <div class='topnav'>
                 <a href='/'>Homepage</a>
                 <a href='mission.html'>Our Mission</a>
-                <a href='page2A.html'>Sub Task 2.A</a>
-                <a href='page2B.html'>Sub Task 2.B</a>
-                <a href='page3A.html'>Sub Task 3.A</a>
-                <a href='page3B.html'>Sub Task 3.B</a>
+                <a href='page2A.html'>Basic filter search for countries</a>
+                <a href='page2B.html'>Basic filter search for food groups</a>
+                <a href='page3A.html'>advanced filter search for countries</a>
+                <a href='page3B.html'>Advanced filter search for food groups</a>
             </div>
         """;
 
@@ -60,8 +71,8 @@ public class PageIndex implements Handler {
         html = html + """
             <div class='header'>
                 <h1>
-                    <img src='logo.png' class='top-image' alt='RMIT logo' height='75'>
-                    Homepage
+                    <img src='image.png' class='top-image' alt='food logo' height='200'>
+                    
                 </h1>
             </div>
         """;
@@ -69,10 +80,71 @@ public class PageIndex implements Handler {
         // Add Div for page Content
         html = html + "<div class='content'>";
 
+        
+
+        html = html + """
+            <div class="video">
+                <video width="1000" height="240" loop autoplay muted playsinline preload="auto" id="video">
+                <source src = "food.mp4" type="video/mp4">
+                </video>
+            </div>
+                
+                """;
+
         // Add HTML for the page content
         html = html + """
-            <p>Homepage content</p>
+            <h1>Food waste and loss is destroying our world!</h1>
             """;
+
+        html = html + """
+                <h2>Food loss and waste is evidently increasing as years go by, 
+                click below to learn more about how much food is lost and wasted.</h2>
+                    """;
+
+        html = html + """
+                <div class="dropdown">
+                <button class="dropbtn">Learn more in terms of countries</button>
+                <div class="dropdown-content">
+                <a href="page2A.html"> stuff</a>
+                <a href="page3A.html">stuff1</a>
+                </div>
+                </div>
+                """;
+
+        html = html + """
+                <div class="dropdown">
+                <button class="dropbtn">Learn more in terms of food groups</button>
+                <div class="dropdown-content">
+                <a href="page2A.html"> stuff</a>
+                <a href="page3A.html">stuff1</a>
+                </div>
+                </div>
+                """;
+
+        html = html + """
+                <section class = "data-info">
+                <h2>Accurate data with extensive research</h2>
+                <p>A wide range of data captured from <strong>1966 to 2022</strong></p>
+                </section>
+                """;
+
+        html = html + """
+                <section class="stats">
+                    <div class="stat">
+                        <div>
+                            <img src='Icon1.png' class="icon" alt='food logo' height='100'>
+                        </div>
+                        <h3>Food security is at risk</h3>
+                        <p>According to world data, China lost over 45% of their rice at the post-harvest stage in 2013.</p>
+                    </div>
+                    <div class="stat">
+                        <div class"icon">🌱</div>
+                        <h3>Resources are becoming scarce</h3>
+                        <p>According to world data, India lost over 30% of their onions and shallots at the storage stage in 2012.</p>
+                    </div>
+                </section>
+                """;
+        
 
         // Get the ArrayList of Strings of all countries
         ArrayList<String> countryNames = getAllCountries();
