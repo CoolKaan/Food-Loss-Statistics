@@ -71,11 +71,11 @@ img.top-image {
    padding: 10px;
  }
 
- .buttons {
+  /* .buttons {
    margin-top: 20px;
  }
 
- .buttons button {
+  .buttons button {
    text-decoration: none;
    display: block;
    margin-bottom: 10px;
@@ -90,8 +90,8 @@ img.top-image {
 
  .buttons button:hover {
    background-color: #0056b3;
-   /* color: #ddd; */
- }
+   color: #ddd;
+ }  */
 
  .dropbtn {
    /* background-color: #0056b3;
@@ -102,6 +102,8 @@ img.top-image {
    border-radius: 12px; */
    text-decoration: none;
    display: block;
+   text-align: center;
+   transition: all 0.5s;
    margin-bottom: 10px;
    padding: 10px 20px;
    font-size: 16px;
@@ -110,6 +112,31 @@ img.top-image {
    border: none;
    border-radius: 5px;
    cursor: pointer;
+ }
+
+ .dropbtn span {
+   cursor: pointer;
+  display: inline-block;
+  position: relative;
+  transition: 0.5s;
+ }
+
+ .dropbtn span:after {
+   content: '\00bb';
+   position: absolute;
+   opacity: 0;
+   top: 0;
+   right: -20px;
+   transition: 0.5s;
+ }
+ 
+ .dropbtn:hover span {
+   padding-right: 25px;
+ }
+ 
+ .dropbtn:hover span:after {
+   opacity: 1;
+   right: 0;
  }
 
  .dropdown {
@@ -145,7 +172,53 @@ img.top-image {
    font-weight: bold;
  }
 
- .stat .icon {
-   font-size: 40px;
+ .icon {
+   font-size: 50px;
    margin-bottom: 10px;
  }
+
+ .container {
+
+  display: flex;
+  justify-content: space-around;
+  text-align: center;
+  margin: 20px;
+ }
+
+ .box {
+  width: 40%;
+ }
+
+ .title {
+  font-size:20px;
+  font-weight: bold;
+ }
+
+ .text {
+  font-size: 16px;
+ }
+
+ .ref {
+  font-size: smaller;
+ }
+
+ .container2 {
+  display: flex;
+  width: 100%;
+}
+
+.sidebar {
+  background-color: #f4f4f4;
+  width: 300px;
+  padding: 20px;
+}
+
+.recent-filter-btn, .advanced-search-btn, .filter-btn {
+  background-color: #007BFF;
+  color: white;
+  padding: 10px;
+  border: none;
+  cursor: pointer;
+  width: 100%;
+  margin-bottom: 20px;
+}

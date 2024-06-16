@@ -62,7 +62,7 @@ public class PageIndex implements Handler {
                 <a href='mission.html'>Our Mission</a>
                 <a href='page2A.html'>Basic filter search for countries</a>
                 <a href='page2B.html'>Basic filter search for food groups</a>
-                <a href='page3A.html'>advanced filter search for countries</a>
+                <a href='page3A.html'>Advanced filter search for countries</a>
                 <a href='page3B.html'>Advanced filter search for food groups</a>
             </div>
         """;
@@ -84,10 +84,12 @@ public class PageIndex implements Handler {
 
         html = html + """
             <div class="video">
-                <video width="1000" height="240" loop autoplay muted playsinline preload="auto" id="video">
+                <video width="1000" height="500" loop autoplay muted playsinline preload="auto" id="video">
                 <source src = "food.mp4" type="video/mp4">
                 </video>
-            </div>
+                </div>
+                <div class="ref"> Source: Food loss and waste database: Technical platform on the measurement and reduction of food loss and waste: Food and Agriculture Organization of the United Nations (no date) FoodLossWaste. Available at: https://www.fao.org/platform-food-loss-waste/flw-data (Accessed: 15 June 2024).
+                </div>
                 
                 """;
 
@@ -103,20 +105,22 @@ public class PageIndex implements Handler {
 
         html = html + """
                 <div class="dropdown">
-                <button class="dropbtn">Learn more in terms of countries</button>
+                <button class="dropbtn" style="verticle-align:middle"><span>
+                Learn more in terms of countries</span></button>
                 <div class="dropdown-content">
-                <a href="page2A.html"> stuff</a>
-                <a href="page3A.html">stuff1</a>
+                <a href="page2A.html"> Basic filter search</a>
+                <a href="page3A.html"> Advanced filter search</a>
                 </div>
                 </div>
                 """;
 
         html = html + """
                 <div class="dropdown">
-                <button class="dropbtn">Learn more in terms of food groups</button>
+                <button class="dropbtn" style="vertical-align:middle"><span>
+                Learn more in terms of food groups</span></button>
                 <div class="dropdown-content">
-                <a href="page2A.html"> stuff</a>
-                <a href="page3A.html">stuff1</a>
+                <a href="page2B.html"> Basic filter search</a>
+                <a href="page3B.html"> Advanced filter search</a>
                 </div>
                 </div>
                 """;
@@ -129,33 +133,40 @@ public class PageIndex implements Handler {
                 """;
 
         html = html + """
-                <section class="stats">
-                    <div class="stat">
-                        <div>
-                            <img src='Icon1.png' class="icon" alt='food logo' height='100'>
+                <div class="container">
+                    <div class="box">
+                            <img src='icon1.png' class="icon" alt='food logo' height='100'>
+                        
+                        <div class="title>Food security is at risk?</div>
+                        <div class="text">
+                        According to world data, China lost over 45% of their rice at the post-harvest stage in 2013.
                         </div>
-                        <h3>Food security is at risk</h3>
-                        <p>According to world data, China lost over 45% of their rice at the post-harvest stage in 2013.</p>
                     </div>
-                    <div class="stat">
-                        <div class"icon">🌱</div>
-                        <h3>Resources are becoming scarce</h3>
-                        <p>According to world data, India lost over 30% of their onions and shallots at the storage stage in 2012.</p>
+
+                    <div class="box">
+                            <img src='icon2.png' class="icon" alt='food logo' height='100'>
+                        
+                        <div class="title>Resources are becoming scarce</div>
+                        <div class="text">
+                        According to world data, India lost over 30% of their onions and shallots at the storage stage in 2012.
+                        </div>
                     </div>
-                </section>
+                    </div>
+
+                    
                 """;
         
 
         // Get the ArrayList of Strings of all countries
-        ArrayList<String> countryNames = getAllCountries();
+       // ArrayList<String> countryNames = getAllCountries();
 
         // Add HTML for the country list
-        html = html + "<h1>All Countries in the food loss database</h1>" + "<ul>";
+       // html = html + "<h1>All Countries in the food loss database</h1>" + "<ul>";
 
         // Finally we can print out all of the countries
-        for (String name : countryNames) {
-            html = html + "<li>" + name + "</li>";
-        }
+        // for (String name : countryNames) {
+        //     html = html + "<li>" + name + "</li>";
+        // }
 
         // Finish the List HTML
         html = html + "</ul>";
@@ -164,11 +175,11 @@ public class PageIndex implements Handler {
         html = html + "</div>";
 
         // Footer
-        html = html + """
-            <div class='footer'>
-                <p>COSC2803 - Studio Project Starter Code (Apr24)</p>
-            </div>
-        """;
+        // html = html + """
+        //     <div class='footer'>
+        //         <p>COSC2803 - Studio Project Starter Code (Apr24)</p>
+        //     </div>
+        // """;
 
         // Finish the HTML webpage
         html = html + "</body>" + "</html>";
@@ -183,55 +194,55 @@ public class PageIndex implements Handler {
     /**
      * Get the names of the countries in the database.
      */
-    public ArrayList<String> getAllCountries() {
-        // Create the ArrayList of String objects to return
-        ArrayList<String> countries = new ArrayList<String>();
+    // public ArrayList<String> getAllCountries() {
+    //     // Create the ArrayList of String objects to return
+    //     ArrayList<String> countries = new ArrayList<String>();
 
-        // Setup the variable for the JDBC connection
-        Connection connection = null;
+    //     // Setup the variable for the JDBC connection
+    //     Connection connection = null;
 
-        try {
-            // Connect to JDBC data base
-            connection = DriverManager.getConnection(JDBCConnection.DATABASE);
+    //     try {
+    //         // Connect to JDBC data base
+    //         connection = DriverManager.getConnection(JDBCConnection.DATABASE);
 
-            // Prepare a new SQL Query & Set a timeout
-            Statement statement = connection.createStatement();
-            statement.setQueryTimeout(30);
+    //         // Prepare a new SQL Query & Set a timeout
+    //         Statement statement = connection.createStatement();
+    //         statement.setQueryTimeout(30);
 
-            // The Query
-            String query = "SELECT * FROM country";
+    //         // The Query
+    //         String query = "SELECT * FROM country";
             
-            // Get Result
-            ResultSet results = statement.executeQuery(query);
+    //         // Get Result
+    //         ResultSet results = statement.executeQuery(query);
 
-            // Process all of the results
-            while (results.next()) {
-                String countryName  = results.getString("countryName");
+    //         // Process all of the results
+    //         while (results.next()) {
+    //             String countryName  = results.getString("countryName");
 
-                // Add the country object to the array
-                countries.add(countryName);
-            }
+    //             // Add the country object to the array
+    //             countries.add(countryName);
+    //         }
 
-            // Close the statement because we are done with it
-            statement.close();
-        } catch (SQLException e) {
-            // If there is an error, lets just print the error
-            System.err.println(e.getMessage());
-            //e.printStackTrace();
-        } finally {
-            // Safety code to cleanup
-            try {
-                if (connection != null) {
-                    connection.close();
-                }
-            } catch (SQLException e) {
-                // connection close failed.
-                System.err.println(e.getMessage());
-                //e.printStackTrace();
-            }
-        }
+    //         // Close the statement because we are done with it
+    //         statement.close();
+    //     } catch (SQLException e) {
+    //         // If there is an error, lets just print the error
+    //         System.err.println(e.getMessage());
+    //         //e.printStackTrace();
+    //     } finally {
+    //         // Safety code to cleanup
+    //         try {
+    //             if (connection != null) {
+    //                 connection.close();
+    //             }
+    //         } catch (SQLException e) {
+    //             // connection close failed.
+    //             System.err.println(e.getMessage());
+    //             //e.printStackTrace();
+    //         }
+    //     }
 
-        // Finally we return all of the countries
-        return countries;
-    }
+    //     // Finally we return all of the countries
+    //     return countries;
+    // }
 }

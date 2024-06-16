@@ -49,10 +49,10 @@ public class PageST2A implements Handler {
             <div class='topnav'>
                 <a href='/'>Homepage</a>
                 <a href='mission.html'>Our Mission</a>
-                <a href='page2A.html'>Sub Task 2.A</a>
-                <a href='page2B.html'>Sub Task 2.B</a>
-                <a href='page3A.html'>Sub Task 3.A</a>
-                <a href='page3B.html'>Sub Task 3.B</a>
+                <a href='page2A.html'>Basic filter search for countries</a>
+                <a href='page2B.html'>Basic filter search for food groups</a>
+                <a href='page3A.html'>Advanced filter search for countries</a>
+                <a href='page3B.html'>Advanced filter search for food groups</a>
             </div>
         """;
 
@@ -70,6 +70,17 @@ public class PageST2A implements Handler {
         html = html + """
             <p>Subtask 2.A page content</p>
             """;
+
+            html = html + """
+                    <div class="container2">
+        <div class="sidebar">
+            <button class="recent-filter-btn">View recent filter history</button>
+            <div class="filter-section">
+                <h3>Apply Filter</h3>
+                <div class="filter-group">
+                    <label>Country</label>
+                    <select id="country" multiple>
+                    """;
 
         // Close Content div
         html = html + "</div>";
