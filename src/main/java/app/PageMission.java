@@ -70,7 +70,7 @@ public class PageMission implements Handler {
         
         // Add HTML for the page content
         html = html + """
-            <h2>Addressing Food Wastage</h2>
+            <h2>Addressing Food Wastage</h2> 
             <p>Our product ideation addresses the social challenge of food wastage by informing a large audience 
             about food wastage and effects with costs and expenses, and the environmental impacts food wastage,
              this information is presented in a website format with reliable data, The website aims to be accessible 
@@ -92,17 +92,34 @@ public class PageMission implements Handler {
             JDBCConnection jdbc = new JDBCConnection();
             ArrayList<PersonaRow> personas = jdbc.getPersonas();
             if (personas == null) {
-                html += "<p>Could not load personas.</p>";
+                html += """
+                    <p>Could not load personas.</p>
+                        """;
             } else {
                 for (PersonaRow persona : personas) {
-                    html += "<div>" + persona.Name + "</div>";
-                    html += "<img src='" + persona.ImageLink + "'/>";
-                    html += "<div>" + persona.Description + "</div>";
-                    html += "<div>" + persona.Attributes + "</div>";
-                    html += "<div>" + persona.Goals + "</div>";
-                    html += "<div>" + persona.Needs + "</div>";
-                    html += "<div>" + persona.Skills + "</div>";
-                    html += "<div>" + persona.Experience + "</div>";
+                    html += "<div class='card'>";
+                    html += "   <div class='headline'>";
+                    html += "     <h1>" + persona.Name + "</h1>";
+                    html += "   </div>";
+                    html += "   <div class='personaImg'>";
+                    html += "     <img src='" + persona.ImageLink + "' />";
+                    html += "   </div>";
+                    html += "   <div class='body'>";
+                    html += "       <h4>Description</h4>";
+                    html +=             persona.Description;
+                    html += "       <h4>Attributes</h4>";
+                    html +=             persona.Attributes;
+                    html += "       <h4>Goals</h4>";
+                    html +=             persona.Goals;
+                    html += "       <h4>Needs</h4>";
+                    html +=             persona.Needs;
+                    html += "       <h4>Skills</h4>";
+                    html +=             persona.Skills;
+                    html += "       <h4>Experience</h4>";
+                    html +=             persona.Experience;
+                    html += "   </div>";
+                    html += "</div>";
+
                 }
             }
             
@@ -111,10 +128,12 @@ public class PageMission implements Handler {
             if (students == null) {
                 html += "<p>Could not load Students 1.</p>";
             } else {
+                html += "<div class='student'>";
                 for (Student student : students) {
                     html += "<div>" + student.studentNumb + "</div>";
                     html += "<div>" + student.studentName + "</div>";
                 }
+                html += "</div>";
             }
 
         // Add HTML for the countries list
