@@ -34,7 +34,7 @@ public class PageST2A implements Handler {
 
         // Add some Head information
         html = html + "<head>" + 
-               "<title>Subtask 2.1</title>";
+               "<title>Filter search for countries</title>";
 
         // Add some CSS (external file)
         html = html + "<link rel='stylesheet' type='text/css' href='common.css' />";
@@ -71,26 +71,44 @@ public class PageST2A implements Handler {
             <p>Subtask 2.A page content</p>
             """;
 
-            html = html + """
-                    <div class="container2">
-        <div class="sidebar">
-            <button class="recent-filter-btn">View recent filter history</button>
-            <div class="filter-section">
-                <h3>Apply Filter</h3>
-                <div class="filter-group">
-                    <label>Country</label>
-                    <select id="country" multiple>
+        html = html + """
+                    <div class="header">
+                    <button class="advanced-search-button> View recent filter history</button>
+                    </div>
+
+                    <div class="container">
+                    <div class="filter-section">
+                    <h2> Apply Filter</h2>
                     """;
+
+        html = html + " <form  action= '/page2A.html' method='post'>";
+
+        html = html + """
+                <div class='filter-group'
+                <label for='country_drop'> Select country</label>
+                <select id='country_drop' name='country_drop'>
+                        
+                        """;
+                ArrayList<String> countries = getCountries();
+                for(String country : countries){
+                    html = html + "<option>" + country + "</option>";
+                }
+        html = html + """
+                
+                
+                </select>
+                </div>
+                """;
+            
+                
+
+                    
 
         // Close Content div
         html = html + "</div>";
 
         // Footer
-        html = html + """
-            <div class='footer'>
-                <p>COSC2803 - Studio Project Starter Code (Apr24)</p>
-            </div>
-        """;
+        
 
         // Finish the HTML webpage
         html = html + "</body>" + "</html>";
@@ -99,6 +117,52 @@ public class PageST2A implements Handler {
         // DO NOT MODIFY THIS
         // Makes Javalin render the webpage
         context.html(html);
+    }
+
+        public ArrayList<String> getCountries() {
+    ArrayList<String> countries = new ArrayList<>();
+
+    Connection connection = null;
+
+    try {
+
+        connection = DriverManager.getConnection(JDBCConnection.DATABASE);
+
+        Statement statement = connection.createStatement();
+        statement.setQueryTimeout(30);
+
+        String query = "Select DISTINCT countryName FROM country ASC";
+        System.out.println(query);
+
+        ResultSet results = statement.executeQuery(query);
+
+        while(results.next()) {
+
+            String country = results.getString("countryName");
+
+            countries.add(country);
+
+        }
+        statement.close();
+
+    }
+    catch (SQLException e) {
+
+        System.err.println(e.getMessage());
+    }
+    finally{
+        try {
+            if (connection != null){
+                connection.close();
+            }
+        }
+        catch (SQLException e) {
+            System.err.println(e.getMessage());
+        }
+    }
+
+        return countries;
+
     }
 
 }
