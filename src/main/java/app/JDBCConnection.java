@@ -108,6 +108,15 @@ public class JDBCConnection {
         public String studentName;
     }
 
+    class foodloss {
+        public String country;
+        public String year;
+        public String foodType;
+        public String lossPercentage;
+        public String foodStage;
+        public String causeOfLoss;
+    }
+
     // TODO: Add your required methods here
     public ArrayList<PersonaRow> getPersonas() {
 
@@ -239,6 +248,55 @@ public class JDBCConnection {
             statement.close();
 
             return StudentList;
+        } catch (SQLException e) {
+            // If there is an error, lets just pring the error
+            System.err.println(e.getMessage());
+            return null;
+        } finally {
+            // Safety code to cleanup
+            try {
+                if (connection != null) {
+                    connection.close();
+                }
+            } catch (SQLException e) {
+                // connection close failed.
+                System.err.println(e.getMessage());
+            }
+        }
+    }
+
+    public ArrayList<foodloss> getFoodLosses() {
+        
+        ArrayList<foodloss> FoodLosses = new ArrayList<foodloss>();
+
+        Connection connection = null;
+
+        try {
+            // Connect to JDBC data base
+            connection = DriverManager.getConnection(DATABASE);
+
+            // Prepare a new SQL Query & Set a timeout
+            Statement statement = connection.createStatement();
+            statement.setQueryTimeout(30);
+
+            String query = "select Country.country, Foodloss2.year, Foodloss2.cpc_code, Foodloss2.loss_percentage, Foodloss2.food_supply_stage, Foodloss2.cause_of_loss from Country, Foodloss2, Class where Country.m49code = FoodLoss2.m49code and Class.cpc_code = Foodloss2.cpc_code limit 100";
+
+            ResultSet results = statement.executeQuery(query);
+            while (results.next()) {
+                foodloss newfoodloss = new foodloss();
+                newfoodloss.country = results.getString(1);
+                newfoodloss.year = results.getString(2);
+                newfoodloss.foodType = results.getString(3);
+                newfoodloss.lossPercentage = results.getString(4);
+                newfoodloss.foodStage = results.getString(5);
+                newfoodloss.causeOfLoss = results.getString(6);
+                
+                FoodLosses.add(newfoodloss);
+            }
+            
+            statement.close();
+
+            return FoodLosses;
         } catch (SQLException e) {
             // If there is an error, lets just pring the error
             System.err.println(e.getMessage());
