@@ -24,28 +24,28 @@ import java.sql.Statement;
 
 public class PageST2B implements Handler {
 
-    // URL of this page relative to http://localhost:7001/
-    public static final String URL = "/page2B.html";
+  // URL of this page relative to http://localhost:7001/
+  public static final String URL = "/page2B.html";
 
-    @Override
-    public void handle(Context context) throws Exception {
-        // Create a simple HTML webpage in a String
-        String html = "<html>";
+  @Override
+  public void handle(Context context) throws Exception {
+    // Create a simple HTML webpage in a String
+    String html = "<html>";
 
-        // Add some Head information
-        html = html + "<head>" + 
-               "<title>Subtask 2.2</title>";
+    // Add some Head information
+    html = html + "<head>" +
+        "<title>Subtask 2.2</title>";
 
-        // Add some CSS (external file)
-        html = html + "<link rel='stylesheet' type='text/css' href='common.css' />";
-        html = html + "</head>";
+    // Add some CSS (external file)
+    html = html + "<link rel='stylesheet' type='text/css' href='common.css' />";
+    html = html + "</head>";
 
-        // Add the body
-        html = html + "<body>";
+    // Add the body
+    html = html + "<body>";
 
-        // Add the topnav
-        // This uses a Java v15+ Text Block
-        html = html + """
+    // Add the topnav
+    // This uses a Java v15+ Text Block
+    html = html + """
             <div class='topnav'>
                 <a href='/'>Homepage</a>
                 <a href='mission.html'>Our Mission</a>
@@ -56,38 +56,82 @@ public class PageST2B implements Handler {
             </div>
         """;
 
-        // Add header content block
-        html = html + """
+    // Add header content block
+    html = html + """
             <div class='header'>
                 <h1>Subtask 2.B</h1>
             </div>
         """;
 
-        // Add Div for page Content
-        html = html + "<div class='content'>";
+    // Add Div for page Content
+    html = html + "<div class='content'>";
 
-        // Add HTML for the page content
-        html = html + """
-            <p>Subtask 2.B page content</p>
-            """;
+    // Add HTML for the page content
+    html = html + """
+        <p>Subtask 2.B page content</p>
 
-        // Close Content div
-        html = html + "</div>";
+        <head>
+          <title>Filter Details</title>
+        </head>
 
-        // Footer
-        html = html + """
+        <body>
+          <form method="post" >
+            <fieldset>
+              <legend>Filter Details</legend>
+              <p>
+                <label for="countries">Choose a country:<label/>
+                <select name="Food Groups" Id="food groups" >
+                  <option value="Grains">Grains</option>
+                  <option value="Fresh Produce">Fresh Produce</option>
+                  <option value="Cattle">Cattle</option>
+                  <option value="Dairy">Dairy</option>
+                </select>
+              </p>
+              <p>
+                Start Year: <input type="text" name="SYear" />
+              </p>
+              <p>
+                End Year: <input type="text" name="EYear"
+              <p/>
+              <p>
+                <input type="radio" value="Activity"> Activity
+              </p>
+              <p>
+                <input type="radio"  value="SupplyStage"> Food Supply Stage
+              </p>
+              <p>
+                <input type="radio"  value="LossCause"> Cause of Loss
+              </p>
+              <p>
+                <input type="submit" name="ApplyFilter" value="Apply Filter" />
+              </p>
+            </fieldset>
+          </form>
+        </body>
+
+        <body>
+          <p>
+            
+          </p>
+        </body>
+                    """;
+
+    // Close Content div
+    html = html + "</div>";
+
+    // Footer
+    html = html + """
             <div class='footer'>
                 <p>COSC2803 - Studio Project Starter Code (Apr24)</p>
             </div>
         """;
 
-        // Finish the HTML webpage
-        html = html + "</body>" + "</html>";
-        
+    // Finish the HTML webpage
+    html = html + "</body>" + "</html>";
 
-        // DO NOT MODIFY THIS
-        // Makes Javalin render the webpage
-        context.html(html);
-    }
+    // DO NOT MODIFY THIS
+    // Makes Javalin render the webpage
+    context.html(html);
+  }
 
 }
