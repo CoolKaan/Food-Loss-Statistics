@@ -2,6 +2,8 @@ package app;
 
 import java.util.ArrayList;
 
+import app.JDBCConnection.PersonaRow;
+import app.JDBCConnection.foodloss;
 import io.javalin.http.Context;
 import io.javalin.http.Handler;
 
@@ -67,6 +69,8 @@ public class PageST2B implements Handler {
     html = html + "<div class='content'>";
 
     // Add HTML for the page content
+    JDBCConnection jdbc = new JDBCConnection();
+    ArrayList<foodloss> foodLosses = jdbc.getFoodLosses();
     html = html + """
         <p>Subtask 2.B page content</p>
 
@@ -109,12 +113,31 @@ public class PageST2B implements Handler {
           </form>
         </body>
 
-        <body>
-          <p>
-            
-          </p>
-        </body>
-                    """;
+        """;
+        html += "<body>";
+        html += " <p>";  
+        html += "   <table>";
+        html += "     <tr>";
+        html += "       <th>Country</th>";
+        html += "       <th>Year</th>";
+        html += "       <th>FoodType</th>";
+        html += "       <th>% Lost</th>";
+        html += "       <th>Food Supply Stage</th>";
+        html += "       <th>Cause of Lost</th>";
+        html += "     </tr>";
+        for (var foodloss : foodLosses) {
+          html += "     <tr>";
+          html += "       <td>" + foodloss.country + "</td>";
+          html += "       <td>" + foodloss.year + "</td>";
+          html += "       <td>" + foodloss.foodType + "</td>";
+          html += "       <td>" + foodloss.lossPercentage + "</td>";
+          html += "       <td>" + foodloss.foodStage + "</td>";
+          html += "       <td>" + foodloss.causeOfLoss + "</td>";
+          html += "     </tr>";
+        }
+        html += "   </table>";
+        html += " </p>";  
+        html += "</body>";
 
     // Close Content div
     html = html + "</div>";
