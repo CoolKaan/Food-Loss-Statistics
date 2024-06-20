@@ -11,6 +11,8 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
 
+
+
 /**
  * Example Index HTML class using Javalin
  * <p>
@@ -40,6 +42,17 @@ public class PageST2A implements Handler {
         html = html + "<link rel='stylesheet' type='text/css' href='common.css' />";
         html = html + "</head>";
 
+        html = html + """
+            <header>
+            <div class="logo">
+            Food loss and waste database
+            <nav>
+            <a href="#" title="Please don't contact us">Contact us</a>
+            </nav>
+            </div>
+            </header>
+            """;
+
         // Add the body
         html = html + "<body>";
 
@@ -49,17 +62,17 @@ public class PageST2A implements Handler {
             <div class='topnav'>
                 <a href='/'>Homepage</a>
                 <a href='mission.html'>Our Mission</a>
-                <a href='page2A.html'>Basic filter search for countries</a>
-                <a href='page2B.html'>Basic filter search for food groups</a>
-                <a href='page3A.html'>Advanced filter search for countries</a>
-                <a href='page3B.html'>Advanced filter search for food groups</a>
+                <a href='page2A.html'>Basic search filter for countries</a>
+                <a href='page2B.html'>Basic search filter for food groups</a>
+                <a href='page3A.html'>Advanced search filter for countries</a>
+                <a href='page3B.html'>Advanced search filter for food groups</a>
             </div>
         """;
 
         // Add header content block
         html = html + """
             <div class='header'>
-                <h1>Subtask 2.A</h1>
+                <h1>A basic search filter that searches up stuff...</h1>
             </div>
         """;
 
@@ -67,24 +80,18 @@ public class PageST2A implements Handler {
         html = html + "<div class='content'>";
 
         // Add HTML for the page content
-        html = html + """
-            <p>Subtask 2.A page content</p>
-            """;
 
         html = html + """
-                    <div class="header">
-                    <button class="advanced-search-button> View recent filter history</button>
-                    </div>
 
                     <div class="container">
                     <div class="filter-section">
-                    <h2> Apply Filter</h2>
+                    <h2> Choose your desired filters</h2>
                     """;
 
         html = html + " <form  action= '/page2A.html' method='post'>";
 
         html = html + """
-                <div class='filter-group'
+                <div class='filter-group'>
                 <label for='country_drop'> Select country</label>
                 <select id='country_drop' name='country_drop'>
                         
@@ -93,15 +100,116 @@ public class PageST2A implements Handler {
                 for(String country : countries){
                     html = html + "<option>" + country + "</option>";
                 }
+
         html = html + """
-                
-                
                 </select>
                 </div>
                 """;
+        
+        String country_drop = context.formParam("movietype_drop");
+
+        if(country_drop == null) {
+            html = html +"<h2><i> No results to show for this option</i></h2>";
+        } else {
+            html = html + outputFoods(country_drop);
+        }
+
+        html = html + """
+        <div class='filter-group'>
+        <label for='startyear_drop'> Select starting year</label>
+        <select id='startyear_drop' name='startyear_drop'>
+                """;
             
+            ArrayList<String> startyears = getYears();
+            for(String year : startyears) {
+                html = html + "<option>" + year + "</option>";
+            }
+        html = html + """
+                </select>
+                </div>
+                """;
+                html = html + """
+                    <div class='filter-group'>
+                    <label for='endyear_drop'> Select ending year</label>
+                    <select id='endyear_drop' name='endyear_drop'>
+                            """;
+                        
+                        ArrayList<String> endyears = getYears();
+                        for(String year : endyears) {
+                            html = html + "<option>" + year + "</option>";
+                        }
+                    html = html + """
+                            </select>
+                            </div>
+                            """;
+
+        html = html + """
+                <div class="filter-group">
+                <label> Field visibilty</label>
+                <div>
+                <input type ="checkbox" name="field" value="commodity"> Commodity
+                </div>
+                <div>
+                <input type="checkbox" name="field" value="Food stage"> Food stage
+                </div>
+                <div>
+                <input type="checkbox" name="field" value="Cause of loss/waste"> Cause of loss/waste
+                </div>
+                </div>
+                
+                        
+                        """;
+
+                html = html + "   <button type='submit' class='btn btn-primary'>Apply filter </button> </form> </div>";
                 
 
+        html = html + """
+                <div class="results-section">
+                <table id="styledtable">
+                
+                        <tr>
+                            <th>Country</th>
+                            <th> Year range</th>
+                            <th>Commodity</th>
+                            <th>Change in (%) food loss/waste</th>
+                            <Food stage</th>
+                            <th> Cause of loss/waste</th>
+                        </tr>
+                    
+                            
+                            """;
+
+        //          ArrayList<String> commodities = getCommodity();
+
+                
+        //         for (String country : countries) {
+        ////     html = html + "<tr> <td>" + country + "</td>";
+
+            
+            
+            
+        
+                
+
+                
+        //   for (String com : commodities) {           
+        // html = html + "<tr> <td>" + com + "</td> </tr>";
+        //   }
+        //         }
+
+        html = html + """
+                    
+                </table>
+            </div>
+            
+                """;
+                
+//  <tr> <td> Australia  </td>
+                //  <td> sonwoirnfo </td>
+
+
+
+                //     </tr>
                     
 
         // Close Content div
@@ -119,6 +227,7 @@ public class PageST2A implements Handler {
         context.html(html);
     }
 
+
         public ArrayList<String> getCountries() {
     ArrayList<String> countries = new ArrayList<>();
 
@@ -131,7 +240,7 @@ public class PageST2A implements Handler {
         Statement statement = connection.createStatement();
         statement.setQueryTimeout(30);
 
-        String query = "Select DISTINCT countryName FROM country ASC";
+        String query = "Select DISTINCT countryName FROM country ORDER BY countryName ASC";
         System.out.println(query);
 
         ResultSet results = statement.executeQuery(query);
@@ -164,5 +273,164 @@ public class PageST2A implements Handler {
         return countries;
 
     }
+
+    public ArrayList<String> getYears() {
+        ArrayList<String> years = new ArrayList<>();
+    
+        Connection connection = null;
+    
+        try {
+    
+            connection = DriverManager.getConnection(JDBCConnection.DATABASE);
+    
+            Statement statement = connection.createStatement();
+            statement.setQueryTimeout(30);
+    
+            String query = "Select DISTINCT year FROM date ORDER BY year ASC";
+            System.out.println(query);
+    
+            ResultSet results = statement.executeQuery(query);
+    
+            while(results.next()) {
+    
+                String year = results.getString("year");
+    
+                years.add(year);
+    
+            }
+            statement.close();
+    
+        }
+        catch (SQLException e) {
+    
+            System.err.println(e.getMessage());
+        }
+        finally{
+            try {
+                if (connection != null){
+                    connection.close();
+                }
+            }
+            catch (SQLException e) {
+                System.err.println(e.getMessage());
+            }
+        }
+    
+            return years;
+    
+        }
+    
+        public ArrayList<String> getCommodity() {
+            ArrayList<String> commodities = new ArrayList<>();
+        
+            Connection connection = null;
+        
+            try {
+        
+                connection = DriverManager.getConnection(JDBCConnection.DATABASE);
+        
+                Statement statement = connection.createStatement();
+                statement.setQueryTimeout(30);
+        
+                String query = "Select DISTINCT commodity FROM food";
+                System.out.println(query);
+        
+                ResultSet results = statement.executeQuery(query);
+        
+                while(results.next()) {
+        
+                    String commodity = results.getString("commodity");
+        
+                    commodities.add(commodity);
+        
+                }
+                statement.close();
+        
+            }
+            catch (SQLException e) {
+        
+                System.err.println(e.getMessage());
+            }
+            finally{
+                try {
+                    if (connection != null){
+                        connection.close();
+                    }
+                }
+                catch (SQLException e) {
+                    System.err.println(e.getMessage());
+                }
+            }
+        
+                return commodities;
+        
+            }
+
+            public String outputFoods(String type) {
+                String html = "";
+                html = html + "<h2>" + type + " Movies</h2>";
+        
+                // Look up movies from JDBC
+                ArrayList<String> movieTitles = getFoodsByCountry(type);
+                
+                // Add HTML for the movies list
+                html = html + "<ul>";
+                for (String title : movieTitles) {
+                    html = html + "<li>" + title + "</li>";
+                }
+                html = html + "</ul>";
+
+                return html;
+            }
+
+            public ArrayList<String> getFoodsByCountry(String country) {
+                ArrayList<String> commodity = new ArrayList<String>();
+        
+                // Setup the variable for the JDBC connection
+                Connection connection = null;
+        
+                try {
+                    // Connect to JDBC data base
+                    connection = DriverManager.getConnection(JDBCConnection.DATABASE);
+        
+                    // Prepare a new SQL Query & Set a timeout
+                    Statement statement = connection.createStatement();
+                    statement.setQueryTimeout(30);
+        
+                    // The Query
+                    String query = "SELECT commodity FROM food WHERE country = '" + country + "'";
+                    System.out.println(query);
+                    
+                    // Get Result
+                    ResultSet results = statement.executeQuery(query);
+        
+                    // Process all of the results
+                    while (results.next()) {
+                        String food = results.getString("commodity");
+        
+                        commodity.add(food);
+                    }
+        
+                    // Close the statement because we are done with it
+                    statement.close();
+                } catch (SQLException e) {
+                    // If there is an error, lets just pring the error
+                    System.err.println(e.getMessage());
+                } finally {
+                    // Safety code to cleanup
+                    try {
+                        if (connection != null) {
+                            connection.close();
+                        }
+                    } catch (SQLException e) {
+                        // connection close failed.
+                        System.err.println(e.getMessage());
+                    }
+                }
+        
+                // Finally we return all of the movies
+                return commodity;
+            }
+        
 
 }

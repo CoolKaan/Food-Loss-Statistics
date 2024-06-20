@@ -60,10 +60,10 @@ public class PageIndex implements Handler {
             <div class='topnav'>
                 <a href='/'>Homepage</a>
                 <a href='mission.html'>Our Mission</a>
-                <a href='page2A.html'>Basic filter search for countries</a>
-                <a href='page2B.html'>Basic filter search for food groups</a>
-                <a href='page3A.html'>Advanced filter search for countries</a>
-                <a href='page3B.html'>Advanced filter search for food groups</a>
+                <a href='page2A.html'>Basic search filter for countries</a>
+                <a href='page2B.html'>Basic search filter for food groups</a>
+                <a href='page3A.html'>Advanced search filter for countries</a>
+                <a href='page3B.html'>Advanced search filter for food groups</a>
             </div>
         """;
 
@@ -108,8 +108,8 @@ public class PageIndex implements Handler {
                 <button class="dropbtn" style="verticle-align:middle"><span>
                 Learn more in terms of countries</span></button>
                 <div class="dropdown-content">
-                <a href="page2A.html"> Basic filter search</a>
-                <a href="page3A.html"> Advanced filter search</a>
+                <a href="page2A.html"> Basic search filter</a>
+                <a href="page3A.html"> Advanced search filter</a>
                 </div>
                 </div>
                 """;
@@ -119,8 +119,8 @@ public class PageIndex implements Handler {
                 <button class="dropbtn" style="vertical-align:middle"><span>
                 Learn more in terms of food groups</span></button>
                 <div class="dropdown-content">
-                <a href="page2B.html"> Basic filter search</a>
-                <a href="page3B.html"> Advanced filter search</a>
+                <a href="page2B.html"> Basic search filter</a>
+                <a href="page3B.html"> Advanced search filter</a>
                 </div>
                 </div>
                 """;

@@ -49,7 +49,7 @@ public class FoodProcessCSV {
       // ****WARNING**** 
       // ****WARNING**** do not run this again accidentily as it will remove data
       // ****WARNING**** 
-      dropTablesAndRecreateTables();
+      //dropTablesAndRecreateTables();
 
 
       // Load up the Date table
