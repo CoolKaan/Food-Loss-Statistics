@@ -265,7 +265,7 @@ public class JDBCConnection {
         }
     }
 
-    public ArrayList<foodloss> getFoodLosses() {
+    public ArrayList<foodloss> getFoodLosses(String filter) {
         
         ArrayList<foodloss> FoodLosses = new ArrayList<foodloss>();
 
@@ -279,7 +279,7 @@ public class JDBCConnection {
             Statement statement = connection.createStatement();
             statement.setQueryTimeout(30);
 
-            String query = "select Country.country, Foodloss2.year, Foodloss2.cpc_code, Foodloss2.loss_percentage, Foodloss2.food_supply_stage, Foodloss2.cause_of_loss from Country, Foodloss2, Class where Country.m49code = FoodLoss2.m49code and Class.cpc_code = Foodloss2.cpc_code limit 100";
+            String query = "select Country.country, Foodloss2.year, Foodloss2.cpc_code, Foodloss2.loss_percentage, Foodloss2.food_supply_stage, Foodloss2.cause_of_loss from Country, Foodloss2, Class where Country.m49code = FoodLoss2.m49code and Class.cpc_code = Foodloss2.cpc_code " + filter;
 
             ResultSet results = statement.executeQuery(query);
             while (results.next()) {

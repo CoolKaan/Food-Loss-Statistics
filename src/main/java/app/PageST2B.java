@@ -33,6 +33,7 @@ public class PageST2B implements Handler {
   public void handle(Context context) throws Exception {
     // Create a simple HTML webpage in a String
     String html = "<html>";
+    
 
     // Add some Head information
     html = html + "<head>" +
@@ -70,15 +71,26 @@ public class PageST2B implements Handler {
 
     // Add HTML for the page content
     JDBCConnection jdbc = new JDBCConnection();
-    ArrayList<foodloss> foodLosses = jdbc.getFoodLosses();
+    String filter = "";
+
+    if (context.method() == "POST") {
+      var sYear = context.formParam("SYear");
+      if (sYear != "") {
+        filter += " AND Year >= " + sYear;
+      }
+
+      var order = context.formParam("order");
+      if (order != "none") {
+        filter += " order by loss_percentage " + order;
+      }
+    }
+
+    filter += " limit 100";
+
+    ArrayList<foodloss> foodLosses = jdbc.getFoodLosses(filter);
     html = html + """
-        <p>Subtask 2.B page content</p>
-
-        <head>
-          <title>Filter Details</title>
-        </head>
-
-        <body>
+      <div class="results">
+        <div class="filters">
           <form method="post" >
             <fieldset>
               <legend>Filter Details</legend>
@@ -107,15 +119,21 @@ public class PageST2B implements Handler {
                 <input type="radio"  value="LossCause"> Cause of Loss
               </p>
               <p>
+                <label>Sort:</label>
+                <select name="order">
+                  <option value="none">None</option>
+                  <option value="asc">Ascending</option>
+                  <option value="desc">Descending</option>
+                </select>
+              </p>
+              <p>
                 <input type="submit" name="ApplyFilter" value="Apply Filter" />
               </p>
             </fieldset>
           </form>
-        </body>
-
-        """;
-        html += "<body>";
-        html += " <p>";  
+        </div>
+        <div class="table">
+      """;
         html += "   <table>";
         html += "     <tr>";
         html += "       <th>Country</th>";
@@ -125,19 +143,20 @@ public class PageST2B implements Handler {
         html += "       <th>Food Supply Stage</th>";
         html += "       <th>Cause of Lost</th>";
         html += "     </tr>";
-        for (var foodloss : foodLosses) {
-          html += "     <tr>";
-          html += "       <td>" + foodloss.country + "</td>";
-          html += "       <td>" + foodloss.year + "</td>";
-          html += "       <td>" + foodloss.foodType + "</td>";
-          html += "       <td>" + foodloss.lossPercentage + "</td>";
-          html += "       <td>" + foodloss.foodStage + "</td>";
-          html += "       <td>" + foodloss.causeOfLoss + "</td>";
-          html += "     </tr>";
-        }
+        if (foodLosses != null)
+          for (var foodloss : foodLosses) {
+            html += "     <tr>";
+            html += "       <td>" + foodloss.country + "</td>";
+            html += "       <td>" + foodloss.year + "</td>";
+            html += "       <td>" + foodloss.foodType + "</td>";
+            html += "       <td>" + foodloss.lossPercentage + "</td>";
+            html += "       <td>" + foodloss.foodStage + "</td>";
+            html += "       <td>" + foodloss.causeOfLoss + "</td>";
+            html += "     </tr>";
+          }
         html += "   </table>";
-        html += " </p>";  
-        html += "</body>";
+        html += " </div>";  
+        html += "</div>";
 
     // Close Content div
     html = html + "</div>";

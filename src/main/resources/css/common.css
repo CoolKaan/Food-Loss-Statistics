@@ -243,3 +243,20 @@ img.top-image {
   width: 100%;
   margin-bottom: 20px;
 }
+
+.results {
+  display: grid;
+  grid-template-columns: 300px auto;
+  gap: 2rem;
+}
+
+table {
+  border-collapse: collapse;
+}
+
+th, td {
+  background: white;
+  border-bottom: 1px solid #ddd;
+  border-right: 1px solid #ddd;
+  padding: 0.5rem;
+}
