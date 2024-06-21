@@ -313,4 +313,61 @@ public class JDBCConnection {
             }
         }
     }
+
+    public ArrayList<foodloss> getFoodsByCountry(String country) {
+        ArrayList<foodloss> foods = new ArrayList<foodloss>();
+
+        // Setup the variable for the JDBC connection
+        Connection connection = null;
+
+        try {
+            // Connect to JDBC data base
+            connection = DriverManager.getConnection(DATABASE);
+
+            // Prepare a new SQL Query & Set a timeout
+            Statement statement = connection.createStatement();
+            statement.setQueryTimeout(30);
+
+            // The Query
+            String query = "SELECT commodity FROM food WHERE country = '" + country + "'";
+            System.out.println(query);
+            
+            // Get Result
+            ResultSet results = statement.executeQuery(query);
+
+            // Process all of the results
+            while (results.next()) {
+                // Create a Movie Object
+                foodloss food = new foodloss();
+
+                food.country    = results.getString("country");
+                food.year  = results.getString("year");
+                food.foodType  = results.getString("commodity");
+                food.lossPercentage = results.getString("loss_percentage");
+                food.foodStage = results.getString("food_supply_stage");
+                food.causeOfLoss = results.getString("cause_of_loss");
+
+                foods.add(food);
+            }
+
+            // Close the statement because we are done with it
+            statement.close();
+        } catch (SQLException e) {
+            // If there is an error, lets just pring the error
+            System.err.println(e.getMessage());
+        } finally {
+            // Safety code to cleanup
+            try {
+                if (connection != null) {
+                    connection.close();
+                }
+            } catch (SQLException e) {
+                // connection close failed.
+                System.err.println(e.getMessage());
+            }
+        }
+
+        // Finally we return all of the movies
+        return foods;
+    }
 }

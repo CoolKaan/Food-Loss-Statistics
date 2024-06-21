@@ -2,6 +2,7 @@ package app;
 
 import java.util.ArrayList;
 
+import app.JDBCConnection.foodloss;
 import io.javalin.http.Context;
 import io.javalin.http.Handler;
 
@@ -106,7 +107,7 @@ public class PageST2A implements Handler {
                 </div>
                 """;
         
-        String country_drop = context.formParam("movietype_drop");
+        String country_drop = context.formParam("country_drop");
 
         if(country_drop == null) {
             html = html +"<h2><i> No results to show for this option</i></h2>";
@@ -204,12 +205,6 @@ public class PageST2A implements Handler {
             
                 """;
                 
-//  <tr> <td> Australia  </td>
-                //  <td> sonwoirnfo </td>
-
-
-
-                //     </tr>
                     
 
         // Close Content div
@@ -240,14 +235,14 @@ public class PageST2A implements Handler {
         Statement statement = connection.createStatement();
         statement.setQueryTimeout(30);
 
-        String query = "Select DISTINCT countryName FROM country ORDER BY countryName ASC";
+        String query = "Select DISTINCT country FROM food ORDER BY country ASC";
         System.out.println(query);
 
         ResultSet results = statement.executeQuery(query);
 
         while(results.next()) {
 
-            String country = results.getString("countryName");
+            String country = results.getString("country");
 
             countries.add(country);
 
@@ -366,24 +361,39 @@ public class PageST2A implements Handler {
         
             }
 
-            public String outputFoods(String type) {
-                String html = "";
-                html = html + "<h2>" + type + " Movies</h2>";
+            public String outputFoods(String country) {
+                 String html = "";
+                // html = html + "<h2>" + country + " foods</h2>";
         
-                // Look up movies from JDBC
-                ArrayList<String> movieTitles = getFoodsByCountry(type);
+                // // Look up movies from JDBC
+                // ArrayList<String> countries = getFoodsByCountry(country);
                 
-                // Add HTML for the movies list
-                html = html + "<ul>";
-                for (String title : movieTitles) {
-                    html = html + "<li>" + title + "</li>";
-                }
-                html = html + "</ul>";
+                // // Add HTML for the movies list
+                // html = html + "<ul>";
+                // for (String countryy : countries) {
+                //     html = html + "<li>" + countryy + "</li>";
+                // }
+                // html = html + "</ul>";
 
-                return html;
+                // return html;
+
+                JDBCConnection jdbc = new JDBCConnection();
+                ArrayList<foodloss> foodLosses = jdbc.getFoodLosses(country);
+                if (foodLosses != null)
+                for (foodloss food : foodLosses) {
+                  html += "     <tr>";
+                  html += "       <td>" + food.country + "</td>";
+                  html += "       <td>" + food.year + "</td>";
+                  html += "       <td>" + food.foodType + "</td>";
+                  html += "       <td>" + food.lossPercentage + "</td>";
+                  html += "       <td>" + food.foodStage + "</td>";
+                  html += "       <td>" + food.causeOfLoss + "</td>";
+                  html += "     </tr>";
+                }
+                  return html;
             }
 
-            public ArrayList<String> getFoodsByCountry(String country) {
+            public ArrayList<String> getFoodlosses(String country) {
                 ArrayList<String> commodity = new ArrayList<String>();
         
                 // Setup the variable for the JDBC connection
