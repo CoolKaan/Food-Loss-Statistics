@@ -79,10 +79,15 @@ public class PageST2B implements Handler {
         filter += " AND Year >= " + sYear;
       }
 
-      var order = context.formParam("order");
-      if (order != "none") {
-        filter += " order by loss_percentage " + order;
+      var eYear = context.formParam("EYear");
+      if (eYear != "") {
+        filter += " AND Year >= " + eYear;
       }
+
+      // var order = context.formParam("order");
+      // if (order != "none") {
+      //   filter += " order by loss_percentage " + order;
+      // }
     }
 
     filter += " limit 100";
@@ -91,23 +96,24 @@ public class PageST2B implements Handler {
     html = html + """
       <div class="results">
         <div class="filters">
-          <form method="post" >
+          <form method="post">
             <fieldset>
               <legend>Filter Details</legend>
               <p>
-                <label for="countries">Choose a country:<label/>
-                <select name="Food Groups" Id="food groups" >
-                  <option value="Grains">Grains</option>
-                  <option value="Fresh Produce">Fresh Produce</option>
-                  <option value="Cattle">Cattle</option>
-                  <option value="Dairy">Dairy</option>
+                <label for="FoodGroups">Choose a food group:<label/>
+                <select name="FoodGroups" Id="food groups">
+                  <option value="none">None</option>
+                  <option value="grains">Grains</option>
+                  <option value="fresh Produce">Fresh Produce</option>
+                  <option value="cattle">Cattle</option>
+                  <option value="dairy">Dairy</option>
                 </select>
               </p>
               <p>
                 Start Year: <input type="text" name="SYear" />
               </p>
               <p>
-                End Year: <input type="text" name="EYear"
+                End Year: <input type="text" name="EYear" />
               <p/>
               <p>
                 <input type="radio" value="Activity"> Activity
@@ -119,12 +125,14 @@ public class PageST2B implements Handler {
                 <input type="radio"  value="LossCause"> Cause of Loss
               </p>
               <p>
-                <label>Sort:</label>
-                <select name="order">
-                  <option value="none">None</option>
-                  <option value="asc">Ascending</option>
-                  <option value="desc">Descending</option>
-                </select>
+                <!--
+                // <label>Sort:</label>
+                // <select name="order">
+                //   <option value="none">None</option>
+                //   <option value="asc">Ascending</option>
+                //   <option value="desc">Descending</option>
+                // </select>
+                -->
               </p>
               <p>
                 <input type="submit" name="ApplyFilter" value="Apply Filter" />
