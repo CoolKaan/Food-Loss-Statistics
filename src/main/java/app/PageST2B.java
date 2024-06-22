@@ -74,6 +74,8 @@ public class PageST2B implements Handler {
     String filter = "";
 
     boolean activity = true;
+    boolean supplyStage = true;
+    boolean lossCause = true;
     if (context.method() == "POST") {
       var sYear = context.formParam("SYear");
       if (sYear != "") {
@@ -92,6 +94,12 @@ public class PageST2B implements Handler {
 
       var activityParam = context.formParam("Activity"); 
       activity = activityParam != null;
+
+      var supplyParam = context.formParam("SupplyStage");
+      supplyStage = supplyParam != null;
+
+      var lossParam = context.formParam("LossCause");
+      lossCause = lossParam != null;
     }
 
     filter += " limit 1000";
@@ -152,8 +160,8 @@ public class PageST2B implements Handler {
         html += "       <th>Year</th>";
         html += "       <th>FoodType</th>";
         html += "       <th>% Lost</th>";
-        html += "       <th>Food Supply Stage</th>";
-        html += "       <th>Cause of Lost</th>";
+        html += supplyStage ? "       <th>Food Supply Stage</th>" : "";
+        html += lossCause ? "       <th>Cause of Loss</th>" : "";
         html += activity ? "       <th>Activity</th>" : "";
         html += "     </tr>";
         if (foodLosses != null)
@@ -163,8 +171,8 @@ public class PageST2B implements Handler {
             html += "       <td>" + foodloss.year + "</td>";
             html += "       <td>" + foodloss.foodType + "</td>";
             html += "       <td>" + foodloss.lossPercentage + "</td>";
-            html += "       <td>" + foodloss.foodStage + "</td>";
-            html += "       <td>" + foodloss.causeOfLoss + "</td>";
+            html += supplyStage ? "       <td>" + foodloss.foodStage + "</td>" : "";
+            html += lossCause ? "       <td>" + foodloss.causeOfLoss + "</td>" : "";
             html += activity ? "       <td>" + foodloss.activity + "</td>" : "";
             html += "     </tr>";
           }
