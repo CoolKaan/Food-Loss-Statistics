@@ -2,7 +2,7 @@ package app;
 
 import java.util.ArrayList;
 
-import app.JDBCConnection.foodloss;
+import app.JDBCConnection.Foodloss;
 import io.javalin.http.Context;
 import io.javalin.http.Handler;
 
@@ -378,9 +378,9 @@ public class PageST2A implements Handler {
                 // return html;
 
                 JDBCConnection jdbc = new JDBCConnection();
-                ArrayList<foodloss> foodLosses = jdbc.getFoodLosses(country);
+                ArrayList<Foodloss> foodLosses = jdbc.getFoodLosses(country);
                 if (foodLosses != null)
-                for (foodloss food : foodLosses) {
+                for (Foodloss food : foodLosses) {
                   html += "     <tr>";
                   html += "       <td>" + food.country + "</td>";
                   html += "       <td>" + food.year + "</td>";

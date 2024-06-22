@@ -108,13 +108,14 @@ public class JDBCConnection {
         public String studentName;
     }
 
-    class foodloss {
+    class Foodloss {
         public String country;
         public String year;
         public String foodType;
         public String lossPercentage;
         public String foodStage;
         public String causeOfLoss;
+        public String activity;
     }
 
     // TODO: Add your required methods here
@@ -265,9 +266,9 @@ public class JDBCConnection {
         }
     }
 
-    public ArrayList<foodloss> getFoodLosses(String filter) {
+    public ArrayList<Foodloss> getFoodLosses(String filter) {
         
-        ArrayList<foodloss> FoodLosses = new ArrayList<foodloss>();
+        ArrayList<Foodloss> FoodLosses = new ArrayList<Foodloss>();
 
         Connection connection = null;
 
@@ -279,17 +280,21 @@ public class JDBCConnection {
             Statement statement = connection.createStatement();
             statement.setQueryTimeout(30);
 
-            String query = "SELECT Country.country, Foodloss2.year, Foodloss2.cpc_code, Foodloss2.loss_percentage, Foodloss2.food_supply_stage, Foodloss2.cause_of_loss from Country, Foodloss2, Class WHERE Country.m49code = FoodLoss2.m49code AND Class.cpc_code = Foodloss2.cpc_code " + filter;
+            String query = "SELECT Country.country, Foodloss2.year, Foodloss2.cpc_code, Foodloss2.loss_percentage, "
+            + "Foodloss2.food_supply_stage, Foodloss2.cause_of_loss, Foodloss2.activity " 
+            + "from Country, Foodloss2, Class " 
+            + "WHERE Country.m49code = FoodLoss2.m49code AND Class.cpc_code = Foodloss2.cpc_code " + filter;
 
             ResultSet results = statement.executeQuery(query);
             while (results.next()) {
-                foodloss newfoodloss = new foodloss();
+                Foodloss newfoodloss = new Foodloss();
                 newfoodloss.country = results.getString(1);
                 newfoodloss.year = results.getString(2);
                 newfoodloss.foodType = results.getString(3);
                 newfoodloss.lossPercentage = results.getString(4);
                 newfoodloss.foodStage = results.getString(5);
                 newfoodloss.causeOfLoss = results.getString(6);
+                newfoodloss.activity = results.getString(7);
                 
                 FoodLosses.add(newfoodloss);
             }
@@ -314,8 +319,8 @@ public class JDBCConnection {
         }
     }
 
-    public ArrayList<foodloss> getFoodsByCountry(String country) {
-        ArrayList<foodloss> foods = new ArrayList<foodloss>();
+    public ArrayList<Foodloss> getFoodsByCountry(String country) {
+        ArrayList<Foodloss> foods = new ArrayList<Foodloss>();
 
         // Setup the variable for the JDBC connection
         Connection connection = null;
@@ -338,7 +343,7 @@ public class JDBCConnection {
             // Process all of the results
             while (results.next()) {
                 // Create a Movie Object
-                foodloss food = new foodloss();
+                Foodloss food = new Foodloss();
 
                 food.country    = results.getString("country");
                 food.year  = results.getString("year");

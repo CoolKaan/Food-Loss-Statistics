@@ -3,7 +3,7 @@ package app;
 import java.util.ArrayList;
 
 import app.JDBCConnection.PersonaRow;
-import app.JDBCConnection.foodloss;
+import app.JDBCConnection.Foodloss;
 import io.javalin.http.Context;
 import io.javalin.http.Handler;
 
@@ -73,6 +73,7 @@ public class PageST2B implements Handler {
     JDBCConnection jdbc = new JDBCConnection();
     String filter = "";
 
+    boolean activity = true;
     if (context.method() == "POST") {
       var sYear = context.formParam("SYear");
       if (sYear != "") {
@@ -81,18 +82,22 @@ public class PageST2B implements Handler {
 
       var eYear = context.formParam("EYear");
       if (eYear != "") {
-        filter += " AND Year >= " + eYear;
+        filter += " AND Year <= " + eYear;
       }
 
-      // var order = context.formParam("order");
-      // if (order != "none") {
-      //   filter += " order by loss_percentage " + order;
-      // }
+      var order = context.formParam("order");
+      if (order != "none") {
+        filter += " order by loss_percentage " + order;
+      }
+
+      var activityParam = context.formParam("Activity"); 
+      activity = activityParam != null;
     }
 
-    filter += " limit 100";
+    filter += " limit 1000";
 
-    ArrayList<foodloss> foodLosses = jdbc.getFoodLosses(filter);
+    html += context.formParam("Activity");
+    ArrayList<Foodloss> foodLosses = jdbc.getFoodLosses(filter);
     html = html + """
       <div class="results">
         <div class="filters">
@@ -116,23 +121,22 @@ public class PageST2B implements Handler {
                 End Year: <input type="text" name="EYear" />
               <p/>
               <p>
-                <input type="radio" value="Activity"> Activity
+                <input type="checkbox" name="Activity" checked> Activity
               </p>
               <p>
-                <input type="radio"  value="SupplyStage"> Food Supply Stage
+                <input type="checkbox" name="SupplyStage" checked> Food Supply Stage
               </p>
               <p>
-                <input type="radio"  value="LossCause"> Cause of Loss
+                <input type="checkbox" name="LossCause" checked> Cause of Loss
               </p>
               <p>
-                <!--
-                // <label>Sort:</label>
-                // <select name="order">
-                //   <option value="none">None</option>
-                //   <option value="asc">Ascending</option>
-                //   <option value="desc">Descending</option>
-                // </select>
-                -->
+                
+                <label>Sort:</label>
+                <select name="order">
+                  <option selected value="asc">Ascending</option>
+                  <option value="desc">Descending</option>
+                </select>
+                
               </p>
               <p>
                 <input type="submit" name="ApplyFilter" value="Apply Filter" />
@@ -150,6 +154,7 @@ public class PageST2B implements Handler {
         html += "       <th>% Lost</th>";
         html += "       <th>Food Supply Stage</th>";
         html += "       <th>Cause of Lost</th>";
+        html += activity ? "       <th>Activity</th>" : "";
         html += "     </tr>";
         if (foodLosses != null)
           for (var foodloss : foodLosses) {
@@ -160,6 +165,7 @@ public class PageST2B implements Handler {
             html += "       <td>" + foodloss.lossPercentage + "</td>";
             html += "       <td>" + foodloss.foodStage + "</td>";
             html += "       <td>" + foodloss.causeOfLoss + "</td>";
+            html += activity ? "       <td>" + foodloss.activity + "</td>" : "";
             html += "     </tr>";
           }
         html += "   </table>";
