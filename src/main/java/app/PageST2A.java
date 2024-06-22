@@ -240,7 +240,7 @@ public class PageST2A implements Handler {
         Statement statement = connection.createStatement();
         statement.setQueryTimeout(30);
 
-        String query = "Select DISTINCT countryName FROM country ORDER BY countryName ASC";
+        String query = "SELECT country FROM country ORDER BY country ASC";
         System.out.println(query);
 
         ResultSet results = statement.executeQuery(query);
@@ -286,7 +286,7 @@ public class PageST2A implements Handler {
             Statement statement = connection.createStatement();
             statement.setQueryTimeout(30);
     
-            String query = "Select DISTINCT year FROM date ORDER BY year ASC";
+            String query = "Select DISTINCT year FROM foodloss2 ORDER BY year ASC";
             System.out.println(query);
     
             ResultSet results = statement.executeQuery(query);
@@ -332,7 +332,7 @@ public class PageST2A implements Handler {
                 Statement statement = connection.createStatement();
                 statement.setQueryTimeout(30);
         
-                String query = "Select DISTINCT commodity FROM food";
+                String query = "SELECT DISTINCT commodity FROM Class ORDER BY commodity ASC";
                 System.out.println(query);
         
                 ResultSet results = statement.executeQuery(query);
@@ -398,9 +398,10 @@ public class PageST2A implements Handler {
                     statement.setQueryTimeout(30);
         
                     // The Query
-                    String query = "SELECT commodity FROM food WHERE country = '" + country + "'";
-                    System.out.println(query);
-                    
+                    // returns a list of commodities for selected country
+
+                    String query = "SELECT class.commodity FROM foodloss2 WHERE country.country = '" + country + "'";
+
                     // Get Result
                     ResultSet results = statement.executeQuery(query);
         
