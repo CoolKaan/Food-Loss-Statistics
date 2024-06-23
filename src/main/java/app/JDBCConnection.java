@@ -116,6 +116,7 @@ public class JDBCConnection {
         public String foodStage;
         public String causeOfLoss;
         public String activity;
+        public String commodity;
     }
 
     // TODO: Add your required methods here
@@ -319,10 +320,11 @@ public class JDBCConnection {
         }
     }
 
-    public ArrayList<Foodloss> getFoodsByCountry(String country) {
-        ArrayList<Foodloss> foods = new ArrayList<Foodloss>();
 
-        // Setup the variable for the JDBC connection
+    public ArrayList<Foodloss> getFoods(String filter) {
+        
+        ArrayList<Foodloss> FoodLosses = new ArrayList<Foodloss>();
+
         Connection connection = null;
 
         try {
@@ -333,33 +335,30 @@ public class JDBCConnection {
             Statement statement = connection.createStatement();
             statement.setQueryTimeout(30);
 
-            // The Query
-            String query = "SELECT commodity FROM food WHERE country = '" + country + "'";
-            System.out.println(query);
-            
-            // Get Result
+            String query = "SELECT Foodloss2.year,  Foodloss2.loss_percentage, Class.commodity, "
+            + "Foodloss2.food_supply_stage, Foodloss2.cause_of_loss " 
+            + "from Country, Foodloss2, Class " 
+            + "WHERE Country.m49code = FoodLoss2.m49code AND Class.cpc_code = Foodloss2.cpc_code " + filter;
+
             ResultSet results = statement.executeQuery(query);
-
-            // Process all of the results
             while (results.next()) {
-                // Create a Movie Object
-                Foodloss food = new Foodloss();
-
-                food.country    = results.getString("country");
-                food.year  = results.getString("year");
-                food.foodType  = results.getString("commodity");
-                food.lossPercentage = results.getString("loss_percentage");
-                food.foodStage = results.getString("food_supply_stage");
-                food.causeOfLoss = results.getString("cause_of_loss");
-
-                foods.add(food);
+                Foodloss newfoodloss = new Foodloss();
+                newfoodloss.year = results.getString(1);
+                newfoodloss.lossPercentage = results.getString(2);
+                newfoodloss.commodity = results.getString(3);
+                newfoodloss.foodStage = results.getString(4);
+                newfoodloss.causeOfLoss = results.getString(5);
+                
+                FoodLosses.add(newfoodloss);
             }
-
-            // Close the statement because we are done with it
+            
             statement.close();
+
+            return FoodLosses;
         } catch (SQLException e) {
             // If there is an error, lets just pring the error
             System.err.println(e.getMessage());
+            return null;
         } finally {
             // Safety code to cleanup
             try {
@@ -371,8 +370,7 @@ public class JDBCConnection {
                 System.err.println(e.getMessage());
             }
         }
-
-        // Finally we return all of the movies
-        return foods;
     }
+
+    
 }

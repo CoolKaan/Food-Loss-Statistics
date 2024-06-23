@@ -95,6 +95,7 @@ public class PageIndex implements Handler {
 
         // Add HTML for the page content
         html = html + """
+        <div class="text">
             <h1>Food waste and loss is destroying our world!</h1>
             """;
 
@@ -150,6 +151,7 @@ public class PageIndex implements Handler {
                         <div class="text">
                         According to world data, India lost over 30% of their onions and shallots at the storage stage in 2012.
                         </div>
+                    </div>
                     </div>
                     </div>
 

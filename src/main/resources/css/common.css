@@ -8,6 +8,7 @@ body {
    font-family: Arial;
    padding: 10px;
    background: #f1f1f1;
+text-align: center;
 }
 
 .card {
@@ -163,6 +164,7 @@ img.top-image {
  .dropdown {
    position: relative;
    display: inline-block;
+   padding: 20px;
  }
 
  .dropdown-content {
