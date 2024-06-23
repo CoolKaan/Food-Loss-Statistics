@@ -112,83 +112,77 @@ public class PageST2B implements Handler {
 
     filter += " limit 1000";
 
-    html += context.formParam("FoodGroups");
+    // html += context.formParam("order");// Debug
     ArrayList<Foodloss> foodLosses = jdbc.getFoodLosses(filter);
     ArrayList<Commodity> commidityList = jdbc.getCommodities();
-    html = html + """
-      <div class="results">
-        <div class="filters">
-          <form method="post">
-            <fieldset>
-              <legend>Filter Details</legend>
-              <p>
-                <label for="FoodGroups">Choose a food group:<label/>
-                <select name="FoodGroups" Id="food groups">
-                """;
-                for (var commodity : commidityList) {
-                  html += "<option value='" + commodity.cpc_code + "'>" + commodity.commodity + "</option>";
-
-                }
-    html = html + """
-                </select>
-              </p>
-              <p>
-                Start Year: <input type="text" name="SYear" />
-              </p>
-              <p>
-                End Year: <input type="text" name="EYear" />
-              <p/>
-              <p>
-                <input type="checkbox" name="Activity" checked> Activity
-              </p>
-              <p>
-                <input type="checkbox" name="SupplyStage" checked> Food Supply Stage
-              </p>
-              <p>
-                <input type="checkbox" name="LossCause" checked> Cause of Loss
-              </p>
-              <p>
-                
-                <label>Sort:</label>
-                <select name="order">
-                  <option selected value="asc">Ascending</option>
-                  <option value="desc">Descending</option>
-                </select>
-                
-              </p>
-              <p>
-                <input type="submit" name="ApplyFilter" value="Apply Filter" />
-              </p>
-            </fieldset>
-          </form>
-        </div>
-        <div class="table">
-      """;
-        html += "   <table>";
-        html += "     <tr>";
-        html += "       <th>Country</th>";
-        html += "       <th>Year</th>";
-        html += "       <th>FoodType</th>";
-        html += "       <th>% Lost</th>";
-        html += supplyStage ? "       <th>Food Supply Stage</th>" : "";
-        html += lossCause ? "       <th>Cause of Loss</th>" : "";
-        html += activity ? "       <th>Activity</th>" : "";
-        html += "     </tr>";
-        if (foodLosses != null)
-          for (var foodloss : foodLosses) {
-            html += "     <tr>";
-            html += "       <td>" + foodloss.country + "</td>";
-            html += "       <td>" + foodloss.year + "</td>";
-            html += "       <td>" + foodloss.foodType + "</td>";
-            html += "       <td>" + foodloss.lossPercentage + "</td>";
-            html += supplyStage ? "       <td>" + foodloss.foodStage + "</td>" : "";
-            html += lossCause ? "       <td>" + foodloss.causeOfLoss + "</td>" : "";
-            html += activity ? "       <td>" + foodloss.activity + "</td>" : "";
-            html += "     </tr>";
-          }
-        html += "   </table>";
-        html += " </div>";  
-        html += "</div>";
+    var cpcCode = context.formParam("FoodGroups");
+    html += "  <div class='results'>";
+    html += "    <div class='filters'>";
+    html += "      <form method='post'>";
+    html += "        <fieldset>";
+    html += "          <legend>Filter Details</legend>";
+    html += "           <p>";
+    html += "            <label for='FoodGroups'>Choose a Food Group:<label/>";
+    html += "            <select name='FoodGroups' Id='foodgroups'>";
+    html += "             <option value=''>None</option>";
+      for (var commodity : commidityList) {
+    html += "             <option " + (commodity.cpc_code.equals(cpcCode)? "selected":"") + " value='" + commodity.cpc_code + "'>" + commodity.commodity + "</option>";
+      }
+    html += "            </select>";
+    html += "          </p>";
+    html += "           Start Year: <input type='text' name='SYear' value='" + (context.formParam("SYear") != null? context.formParam("SYear"): "") + "' />";
+    html += "          </p>";
+    html += "          <p>";
+    html += "           End Year: <input type='text' name='EYear' value='" + (context.formParam("EYear") != null? context.formParam("EYear"): "")+ "' />";
+    html += "          <p/>";
+    html += "          <p>";
+    html += "           <input type='checkbox' name='Activity' " + (activity? "checked": "")+ "> Activity";
+    html += "          </p>";
+    html += "          <p>";
+    html += "           <input type='checkbox' name='SupplyStage' " + (supplyStage? "checked": "")+ "> Food Supply Stage";
+    html += "          </p>";
+    html += "          <p>";
+    html += "           <input type='checkbox' name='LossCause' " + (lossCause? "checked": "")+ "> Cause of Loss";
+    html += "          </p>";
+    html += "           <p>";
+    html += "            <label>Sort:</label>";
+    html += "            <select name='order'>";            
+    html += "             <option " + ("asc".equals(context.formParam("order"))? "selected": "") + " value='asc'>Ascending</option>";
+    html += "             <option " + ("desc".equals(context.formParam("order"))? "selected": "") + " value='desc'>Descending</option>";
+    html += "            </select>";
+    html += "          </p>";
+    html += "          <p>";
+    html += "           <input type='submit' name='ApplyFilter' value='Apply Filter'/>";
+    html += "          </p>";
+    html += "        </fieldset>";
+    html += "      </form>";
+    html += "    </div>";
+    html += "    <div class='table'>";
+    html += "   <table>";
+    html += "     <tr>";
+    html += "       <th>Country</th>";
+    html += "       <th>Year</th>";
+    html += "       <th>FoodType</th>";
+    html += "       <th>% Lost</th>";
+    html += supplyStage? "       <th>Food Supply Stage</th>" : "";
+    html += lossCause? "       <th>Cause of Loss</th>" : "";
+    html += activity? "       <th>Activity</th>" : "";
+    html = html + "     </tr>";
+      if (foodLosses != null)
+        for (var foodloss : foodLosses) {
+          html += "     <tr>";
+          html += "       <td>" + foodloss.country + "</td>";
+          html += "       <td>" + foodloss.year + "</td>";
+          html += "       <td>" + foodloss.foodType + "</td>";
+          html += "       <td>" + foodloss.lossPercentage + "</td>";
+          html += supplyStage ? "       <td>" + foodloss.foodStage + "</td>" : "";
+          html += lossCause ? "       <td>" + foodloss.causeOfLoss + "</td>" : "";
+          html += activity ? "       <td>" + foodloss.activity + "</td>" : "";
+          html += "     </tr>";
+        }
+    html += "   </table>";
+    html += " </div>";  
+    html += "</div>";
 
     // Close Content div
     html = html + "</div>";
