@@ -136,7 +136,7 @@ public class PageIndex implements Handler {
         html = html + """
                 <div class="container">
                     <div class="box">
-                            <img src='icon1.png' class="icon" alt='food logo' height='100'>
+                            <img src='Icon1.png' class="icon" alt='food logo' height='100'>
                         
                         <div class="title>Food security is at risk?</div>
                         <div class="text">

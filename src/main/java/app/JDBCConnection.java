@@ -2,6 +2,8 @@ package app;
 
 import java.util.ArrayList;
 
+import ognl.ASTThisVarRef;
+
 import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.ResultSet;
@@ -151,7 +153,7 @@ public class JDBCConnection {
 
                 personaList.add(newPersona);
             }
-            
+
             statement.close();
 
             return personaList;
@@ -185,7 +187,8 @@ public class JDBCConnection {
             Statement statement = connection.createStatement();
             statement.setQueryTimeout(30);
 
-            String query = "SELECT Id, Name, ImageLink, Description, Attributes, Goals, Needs, Skills, Experience FROM Personas WHERE Id = " + id;
+            String query = "SELECT Id, Name, ImageLink, Description, Attributes, Goals, Needs, Skills, Experience FROM Personas WHERE Id = "
+                    + id;
 
             ResultSet results = statement.executeQuery(query);
             PersonaRow newPersona = new PersonaRow();
@@ -222,7 +225,7 @@ public class JDBCConnection {
     }
 
     public ArrayList<Student> getStudents() {
-    
+
         ArrayList<Student> StudentList = new ArrayList<Student>();
 
         Connection connection = null;
@@ -246,7 +249,7 @@ public class JDBCConnection {
 
                 StudentList.add(newStudent);
             }
-            
+
             statement.close();
 
             return StudentList;
@@ -268,7 +271,7 @@ public class JDBCConnection {
     }
 
     public ArrayList<Foodloss> getFoodLosses(String filter) {
-        
+
         ArrayList<Foodloss> FoodLosses = new ArrayList<Foodloss>();
 
         Connection connection = null;
@@ -281,11 +284,11 @@ public class JDBCConnection {
             Statement statement = connection.createStatement();
             statement.setQueryTimeout(30);
 
-            String query = "SELECT Country.country, Foodloss2.year, Foodloss2.cpc_code, Foodloss2.loss_percentage, "
-            + "Foodloss2.food_supply_stage, Foodloss2.cause_of_loss, Foodloss2.activity " 
-            + "from Country, Foodloss2, Class " 
-            + "WHERE Country.m49code = FoodLoss2.m49code AND Class.cpc_code = Foodloss2.cpc_code " + filter;
-
+            String query = "SELECT Country.country, Foodloss2.year, class.commodity, Foodloss2.loss_percentage, "
+                    + "Foodloss2.food_supply_stage, Foodloss2.cause_of_loss, Foodloss2.activity "
+                    + "from Country, Foodloss2, Class "
+                    + "WHERE Country.m49code = FoodLoss2.m49code AND Class.cpc_code = Foodloss2.cpc_code " + filter;
+                    
             ResultSet results = statement.executeQuery(query);
             while (results.next()) {
                 Foodloss newfoodloss = new Foodloss();
@@ -296,10 +299,10 @@ public class JDBCConnection {
                 newfoodloss.foodStage = results.getString(5);
                 newfoodloss.causeOfLoss = results.getString(6);
                 newfoodloss.activity = results.getString(7);
-                
+
                 FoodLosses.add(newfoodloss);
             }
-            
+
             statement.close();
 
             return FoodLosses;
@@ -318,6 +321,119 @@ public class JDBCConnection {
                 System.err.println(e.getMessage());
             }
         }
+    }
+
+    public class AvgDifference {
+        public String cpc_code1;
+        public String cpc_code2;
+        public String commodityName;
+        public double comparison;
+        public double comparisonMax;
+        public double comparisonMin;
+    }
+
+    public ArrayList<AvgDifference> getAverageDifferences(String filter) {
+
+        ArrayList<AvgDifference> AvgDifferenceList = new ArrayList<AvgDifference>();
+
+        Connection connection = null;
+
+        try {
+            // Connect to JDBC data base
+            connection = DriverManager.getConnection(DATABASE);
+
+            // Prepare a new SQL Query & Set a timeout
+            Statement statement = connection.createStatement();
+            statement.setQueryTimeout(30);
+
+            String query = "SELECT"  
+            + "                 c1.cpc_code AS c1c, "
+            + "                 c2.cpc_code AS c2c, "
+            + "                 c2.commodity,"
+            + "                 ABS((SELECT AVG(loss_percentage) FROM FoodLoss2 WHERE cpc_code = c1.cpc_code) - (SELECT AVG(loss_percentage) FROM FoodLoss2 WHERE cpc_code = c2.cpc_code)) AS sim,"
+            + "                 ABS((SELECT MAX(loss_percentage) FROM FoodLoss2 WHERE cpc_code = c1.cpc_code) - (SELECT MAX(loss_percentage) FROM FoodLoss2 WHERE cpc_code = c2.cpc_code)) AS max,"
+            + "                 ABS((SELECT MIN(loss_percentage) FROM FoodLoss2 WHERE cpc_code = c1.cpc_code) - (SELECT MIN(loss_percentage) FROM FoodLoss2 WHERE cpc_code = c2.cpc_code)) AS min"
+            + "                FROM "
+            + "                    Class AS c1, Class AS c2 "
+            + filter;
+
+            ResultSet results = statement.executeQuery(query);
+            while (results.next()) {
+                AvgDifference newAvgDifference = new AvgDifference();
+                newAvgDifference.cpc_code1 = results.getString(1);
+                newAvgDifference.cpc_code2 = results.getString(2);
+                newAvgDifference.commodityName = results.getString(3);
+                newAvgDifference.comparison = results.getDouble(4);
+                newAvgDifference.comparisonMax = results.getDouble(5);
+                newAvgDifference.comparisonMin = results.getDouble(6);
+
+                AvgDifferenceList.add(newAvgDifference);
+            }
+
+            statement.close();
+
+            return AvgDifferenceList;
+        } catch (SQLException e) {
+            // If there is an error, lets just pring the error
+            System.err.println(e.getMessage());
+            return null;
+        } finally {
+            // Safety code to cleanup
+            try {
+                if (connection != null) {
+                    connection.close();
+                }
+            } catch (SQLException e) {
+                // connection close failed.
+                System.err.println(e.getMessage());
+            }
+        }
+    }
+
+    public class Commodity {
+        public String cpc_code;
+        public String commodity;
+    }
+    public ArrayList<Commodity> getCommodities() {
+        ArrayList<Commodity> commodities = new ArrayList<Commodity>();
+ 
+        Connection connection = null;
+ 
+        try {
+ 
+            connection = DriverManager.getConnection(JDBCConnection.DATABASE);
+ 
+            Statement statement = connection.createStatement();
+            statement.setQueryTimeout(30);
+ 
+            String query = "SELECT DISTINCT cpc_code, commodity FROM Class ORDER BY commodity ASC";
+ 
+            ResultSet results = statement.executeQuery(query);
+ 
+            while (results.next()) {
+ 
+                var commodity = new Commodity();
+                commodity.commodity = results.getString("commodity");
+                commodity.cpc_code = results.getString("cpc_code");
+ 
+                commodities.add(commodity);
+ 
+            }
+            statement.close();
+ 
+        } catch (SQLException e) {
+ 
+            System.err.println(e.getMessage());
+        } finally {
+            try {
+                if (connection != null) {
+                    connection.close();
+                }
+            } catch (SQLException e) {
+                System.err.println(e.getMessage());
+            }
+        }
+        return commodities;
     }
 
 
@@ -335,21 +451,24 @@ public class JDBCConnection {
             Statement statement = connection.createStatement();
             statement.setQueryTimeout(30);
 
-            String query = "SELECT Foodloss2.year,  Foodloss2.loss_percentage, Class.commodity, "
-            + "Foodloss2.food_supply_stage, Foodloss2.cause_of_loss " 
-            + "from Country, Foodloss2, Class " 
-            + "WHERE Country.m49code = FoodLoss2.m49code AND Class.cpc_code = Foodloss2.cpc_code " + filter;
-
+            // The Query
+            String query = "SELECT commodity FROM food WHERE true"  + filter;
+            System.out.println(query);
+            
+            // Get Result
             ResultSet results = statement.executeQuery(query);
             while (results.next()) {
-                Foodloss newfoodloss = new Foodloss();
-                newfoodloss.year = results.getString(1);
-                newfoodloss.lossPercentage = results.getString(2);
-                newfoodloss.commodity = results.getString(3);
-                newfoodloss.foodStage = results.getString(4);
-                newfoodloss.causeOfLoss = results.getString(5);
-                
-                FoodLosses.add(newfoodloss);
+                // Create a Movie Object
+                Foodloss food = new Foodloss();
+
+                food.country   = results.getString("country");
+                food.year  = results.getString("year");
+                food.foodType  = results.getString("commodity");
+                food.lossPercentage = results.getString("loss_percentage");
+                food.foodStage = results.getString("food_supply_stage");
+                food.causeOfLoss = results.getString("cause_of_loss");
+
+                FoodLosses.add(food);
             }
             
             statement.close();
@@ -371,6 +490,4 @@ public class JDBCConnection {
             }
         }
     }
-
-    
 }
