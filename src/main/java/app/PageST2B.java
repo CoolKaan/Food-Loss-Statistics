@@ -38,7 +38,7 @@ public class PageST2B implements Handler {
 
     // Add some Head information
     html = html + "<head>" +
-        "<title>Subtask 2.2</title>";
+        "<title>Loss by Food Group</title>";
 
     // Add some CSS (external file)
     html = html + "<link rel='stylesheet' type='text/css' href='common.css' />";
@@ -52,18 +52,18 @@ public class PageST2B implements Handler {
     html = html + """
             <div class='topnav'>
                 <a href='/'>Homepage</a>
-                <a href='mission.html'>Our Mission</a>
+                <a href='mission.html'>Introduction</a>
                 <a href='page2A.html'>Basic search filter for countries</a>
-                <a href='page2B.html'>Basic search filter for food groups</a>
+                <a href='page2B.html'>Loss by Food Group</a>
                 <a href='page3A.html'>Advanced search filter for countries</a>
-                <a href='page3B.html'>Advanced search filter for food groups</a>
+                <a href='page3B.html'>Relative Food Loss</a>
             </div>
         """;
 
     // Add header content block
     html = html + """
             <div class='header'>
-                <h1>Subtask 2.B</h1>
+                <h1>Loss by Food Group</h1>
             </div>
         """;
 
