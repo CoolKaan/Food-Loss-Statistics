@@ -223,7 +223,7 @@ public class PageST2A implements Handler {
     }
 
 
-        public ArrayList<String> getCountries() {
+    public ArrayList<String> getCountries() {
     ArrayList<String> countries = new ArrayList<>();
 
     Connection connection = null;

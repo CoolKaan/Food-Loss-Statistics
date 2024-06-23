@@ -150,7 +150,7 @@ public class JDBCConnection {
 
                 personaList.add(newPersona);
             }
-            
+
             statement.close();
 
             return personaList;
@@ -184,7 +184,8 @@ public class JDBCConnection {
             Statement statement = connection.createStatement();
             statement.setQueryTimeout(30);
 
-            String query = "SELECT Id, Name, ImageLink, Description, Attributes, Goals, Needs, Skills, Experience FROM Personas WHERE Id = " + id;
+            String query = "SELECT Id, Name, ImageLink, Description, Attributes, Goals, Needs, Skills, Experience FROM Personas WHERE Id = "
+                    + id;
 
             ResultSet results = statement.executeQuery(query);
             PersonaRow newPersona = new PersonaRow();
@@ -221,7 +222,7 @@ public class JDBCConnection {
     }
 
     public ArrayList<Student> getStudents() {
-    
+
         ArrayList<Student> StudentList = new ArrayList<Student>();
 
         Connection connection = null;
@@ -245,7 +246,7 @@ public class JDBCConnection {
 
                 StudentList.add(newStudent);
             }
-            
+
             statement.close();
 
             return StudentList;
@@ -267,7 +268,7 @@ public class JDBCConnection {
     }
 
     public ArrayList<Foodloss> getFoodLosses(String filter) {
-        
+
         ArrayList<Foodloss> FoodLosses = new ArrayList<Foodloss>();
 
         Connection connection = null;
@@ -280,11 +281,11 @@ public class JDBCConnection {
             Statement statement = connection.createStatement();
             statement.setQueryTimeout(30);
 
-            String query = "SELECT Country.country, Foodloss2.year, Foodloss2.cpc_code, Foodloss2.loss_percentage, "
-            + "Foodloss2.food_supply_stage, Foodloss2.cause_of_loss, Foodloss2.activity " 
-            + "from Country, Foodloss2, Class " 
-            + "WHERE Country.m49code = FoodLoss2.m49code AND Class.cpc_code = Foodloss2.cpc_code " + filter;
-
+            String query = "SELECT Country.country, Foodloss2.year, class.commodity, Foodloss2.loss_percentage, "
+                    + "Foodloss2.food_supply_stage, Foodloss2.cause_of_loss, Foodloss2.activity "
+                    + "from Country, Foodloss2, Class "
+                    + "WHERE Country.m49code = FoodLoss2.m49code AND Class.cpc_code = Foodloss2.cpc_code " + filter;
+                    
             ResultSet results = statement.executeQuery(query);
             while (results.next()) {
                 Foodloss newfoodloss = new Foodloss();
@@ -295,10 +296,10 @@ public class JDBCConnection {
                 newfoodloss.foodStage = results.getString(5);
                 newfoodloss.causeOfLoss = results.getString(6);
                 newfoodloss.activity = results.getString(7);
-                
+
                 FoodLosses.add(newfoodloss);
             }
-            
+
             statement.close();
 
             return FoodLosses;
@@ -335,8 +336,7 @@ public class JDBCConnection {
 
             // The Query
             String query = "SELECT commodity FROM food WHERE country = '" + country + "'";
-            System.out.println(query);
-            
+
             // Get Result
             ResultSet results = statement.executeQuery(query);
 
@@ -345,9 +345,9 @@ public class JDBCConnection {
                 // Create a Movie Object
                 Foodloss food = new Foodloss();
 
-                food.country    = results.getString("country");
-                food.year  = results.getString("year");
-                food.foodType  = results.getString("commodity");
+                food.country = results.getString("country");
+                food.year = results.getString("year");
+                food.foodType = results.getString("commodity");
                 food.lossPercentage = results.getString("loss_percentage");
                 food.foodStage = results.getString("food_supply_stage");
                 food.causeOfLoss = results.getString("cause_of_loss");
@@ -374,5 +374,51 @@ public class JDBCConnection {
 
         // Finally we return all of the movies
         return foods;
+    }
+
+    public class Commodity {
+        public String cpc_code;
+        public String commodity;
+    }
+    public ArrayList<Commodity> getCommodities() {
+        ArrayList<Commodity> commodities = new ArrayList<Commodity>();
+
+        Connection connection = null;
+
+        try {
+
+            connection = DriverManager.getConnection(JDBCConnection.DATABASE);
+
+            Statement statement = connection.createStatement();
+            statement.setQueryTimeout(30);
+
+            String query = "SELECT DISTINCT cpc_code, commodity FROM Class ORDER BY commodity ASC";
+
+            ResultSet results = statement.executeQuery(query);
+
+            while (results.next()) {
+
+                var commodity = new Commodity();
+                commodity.commodity = results.getString("commodity");
+                commodity.cpc_code = results.getString("cpc_code");
+
+                commodities.add(commodity);
+
+            }
+            statement.close();
+
+        } catch (SQLException e) {
+
+            System.err.println(e.getMessage());
+        } finally {
+            try {
+                if (connection != null) {
+                    connection.close();
+                }
+            } catch (SQLException e) {
+                System.err.println(e.getMessage());
+            }
+        }
+        return commodities;
     }
 }
