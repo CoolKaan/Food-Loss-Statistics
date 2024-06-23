@@ -2,6 +2,8 @@ package app;
 
 import java.util.ArrayList;
 
+import ognl.ASTThisVarRef;
+
 import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.ResultSet;
@@ -303,6 +305,73 @@ public class JDBCConnection {
             statement.close();
 
             return FoodLosses;
+        } catch (SQLException e) {
+            // If there is an error, lets just pring the error
+            System.err.println(e.getMessage());
+            return null;
+        } finally {
+            // Safety code to cleanup
+            try {
+                if (connection != null) {
+                    connection.close();
+                }
+            } catch (SQLException e) {
+                // connection close failed.
+                System.err.println(e.getMessage());
+            }
+        }
+    }
+
+    public class AvgDifference {
+        public String cpc_code1;
+        public String cpc_code2;
+        public String commodityName;
+        public double comparison;
+        public double comparisonMax;
+        public double comparisonMin;
+    }
+
+    public ArrayList<AvgDifference> getAverageDifferences(String filter) {
+
+        ArrayList<AvgDifference> AvgDifferenceList = new ArrayList<AvgDifference>();
+
+        Connection connection = null;
+
+        try {
+            // Connect to JDBC data base
+            connection = DriverManager.getConnection(DATABASE);
+
+            // Prepare a new SQL Query & Set a timeout
+            Statement statement = connection.createStatement();
+            statement.setQueryTimeout(30);
+
+            String query = "SELECT"  
+            + "                 c1.cpc_code AS c1c, "
+            + "                 c2.cpc_code AS c2c, "
+            + "                 c2.commodity,"
+            + "                 ABS((SELECT AVG(loss_percentage) FROM FoodLoss2 WHERE cpc_code = c1.cpc_code) - (SELECT AVG(loss_percentage) FROM FoodLoss2 WHERE cpc_code = c2.cpc_code)) AS sim,"
+            + "                 ABS((SELECT MAX(loss_percentage) FROM FoodLoss2 WHERE cpc_code = c1.cpc_code) - (SELECT MAX(loss_percentage) FROM FoodLoss2 WHERE cpc_code = c2.cpc_code)) AS max,"
+            + "                 ABS((SELECT MIN(loss_percentage) FROM FoodLoss2 WHERE cpc_code = c1.cpc_code) - (SELECT MIN(loss_percentage) FROM FoodLoss2 WHERE cpc_code = c2.cpc_code)) AS min"
+            + "                FROM "
+            + "                    Class AS c1, Class AS c2 "
+            + filter;
+
+            ResultSet results = statement.executeQuery(query);
+            while (results.next()) {
+                AvgDifference newAvgDifference = new AvgDifference();
+                newAvgDifference.cpc_code1 = results.getString(1);
+                newAvgDifference.cpc_code2 = results.getString(2);
+                newAvgDifference.commodityName = results.getString(3);
+                newAvgDifference.comparison = results.getDouble(4);
+                newAvgDifference.comparisonMax = results.getDouble(5);
+                newAvgDifference.comparisonMin = results.getDouble(6);
+
+                AvgDifferenceList.add(newAvgDifference);
+            }
+
+            statement.close();
+
+            return AvgDifferenceList;
         } catch (SQLException e) {
             // If there is an error, lets just pring the error
             System.err.println(e.getMessage());
