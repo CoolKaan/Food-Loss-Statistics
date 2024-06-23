@@ -3,6 +3,7 @@ package app;
 import java.util.ArrayList;
 
 import app.JDBCConnection.PersonaRow;
+import app.JDBCConnection.Commodity;
 import app.JDBCConnection.Foodloss;
 import io.javalin.http.Context;
 import io.javalin.http.Handler;
@@ -87,10 +88,17 @@ public class PageST2B implements Handler {
         filter += " AND Year <= " + eYear;
       }
 
+      var foodgroup = context.formParam("FoodGroups");
+      if (foodgroup != "") {
+        filter += " AND Class.cpc_code = '" + foodgroup + "'";
+      }
+      
       var order = context.formParam("order");
       if (order != "none") {
         filter += " order by loss_percentage " + order;
       }
+      
+
 
       var activityParam = context.formParam("Activity"); 
       activity = activityParam != null;
@@ -104,8 +112,9 @@ public class PageST2B implements Handler {
 
     filter += " limit 1000";
 
-    html += context.formParam("Activity");
+    html += context.formParam("FoodGroups");
     ArrayList<Foodloss> foodLosses = jdbc.getFoodLosses(filter);
+    ArrayList<Commodity> commidityList = jdbc.getCommodities();
     html = html + """
       <div class="results">
         <div class="filters">
@@ -115,11 +124,12 @@ public class PageST2B implements Handler {
               <p>
                 <label for="FoodGroups">Choose a food group:<label/>
                 <select name="FoodGroups" Id="food groups">
-                  <option value="none">None</option>
-                  <option value="grains">Grains</option>
-                  <option value="fresh Produce">Fresh Produce</option>
-                  <option value="cattle">Cattle</option>
-                  <option value="dairy">Dairy</option>
+                """;
+                for (var commodity : commidityList) {
+                  html += "<option value='" + commodity.cpc_code + "'>" + commodity.commodity + "</option>";
+
+                }
+    html = html + """
                 </select>
               </p>
               <p>
