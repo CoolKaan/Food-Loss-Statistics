@@ -309,3 +309,7 @@ th, td {
   border-right: 1px solid #ddd;
   padding: 0.5rem;
 }
+
+#foodgroups {
+  width: 100;
+}
