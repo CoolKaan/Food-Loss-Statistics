@@ -293,14 +293,19 @@ img.top-image {
   color: white;
 }
 
+fieldset {
+  background-color: #eee;
+}
 .results {
   display: grid;
   grid-template-columns: 300px auto;
   gap: 2rem;
+  align-items: start;
 }
 
 table {
   border-collapse: collapse;
+  width: 100%;
 }
 
 th, td {
